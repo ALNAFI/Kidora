@@ -62,7 +62,8 @@ window.Kidora = window.Kidora || {};
           console.warn("Kidora: Lenis scrollTo failed, using native scroll.", err);
         }
       }
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
     });
     function updateScrollProgress() {
       const scrollY = window.scrollY;
@@ -79,6 +80,9 @@ window.Kidora = window.Kidora || {};
 /* ================================ Start Lenis ================================ */
 // Scoped in an IIFE; the instance is shared on purpose as window.lenis.
 (function () {
+  // Visitors who ask for reduced motion keep the browser's own scrolling: no Lenis at all.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   // Lenis 1.1.13 options. duration = seconds per wheel/keyboard scroll animation (lower = snappier).
   // syncTouch: false keeps native scrolling on touch devices (no lag on phones/tablets).
   const lenis = new Lenis({

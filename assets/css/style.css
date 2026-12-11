@@ -5644,3 +5644,19 @@ eventdetails-btn-primary:hover::before {
   color: #bb4f43;
 }
 /* ================================ End Legal pages ================================ */
+
+/* ================================ Start Reduced motion ================================ */
+/* Visitors who ask their system for less motion: looping and decorative animations stop
+   and transitions become instant (content still appears, it just does not move).
+   Lenis smooth scrolling is switched off for them in active.js. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* ================================ End Reduced motion ================================ */
