@@ -14,7 +14,8 @@ Output:
 
 Left out of the package: .git, CLAUDE.md, PROJECT_CONTEXT.md, tools/, dist/,
 .gitignore and OS files (.DS_Store, Thumbs.db, desktop.ini).
-SVG files are hand-made shapes (zigzags, waves) and are copied as they are.
+SVG files (logo, shapes, waves) and favicon.ico are original artwork, not AI images,
+so they are copied as they are.
 
 Usage (Python 3.8+ with Pillow:  pip install Pillow):
     python tools/make-placeholders.py
@@ -38,6 +39,7 @@ EXCLUDE_NAMES = {
     ".DS_Store", "Thumbs.db", "desktop.ini",
 }
 RASTER = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"}
+KEEP = {"favicon.ico"}  # original artwork (drawn from favicon.svg): shipped as it is
 
 FILL = (226, 232, 240)  # light grey (#e2e8f0)
 TEXT = (100, 116, 139)  # slate grey for the "W x H" label
@@ -110,7 +112,7 @@ def check(src_root: Path, out_root: Path) -> int:
     """Self-check: every raster image has the same size and format as its original."""
     count = 0
     for out in out_root.rglob("*"):
-        if out.suffix.lower() not in RASTER:
+        if out.suffix.lower() not in RASTER or out.name in KEEP:
             continue
         original = src_root / out.relative_to(out_root)
         with Image.open(original) as a, Image.open(out) as b:
@@ -133,7 +135,7 @@ def main() -> int:
     no_label = css_backgrounds(ROOT)
     for folder in (template_out, docs_out):
         for path in folder.rglob("*"):
-            if path.suffix.lower() in RASTER:
+            if path.suffix.lower() in RASTER and path.name not in KEEP:
                 placeholder(path, label=path.name.lower() not in no_label)
 
     # 3. Self-check, then zip
