@@ -486,6 +486,8 @@
     MODAL.classList.add("playlearnS7-open");
     MODAL.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    // keyboard users land inside the dialog (it is visible at once, so focus works)
+    MODAL.querySelector(".playlearnS7-close").focus();
   }
 
   function closeModal() {
@@ -493,6 +495,7 @@
     MODAL.setAttribute("aria-hidden", "true");
     IFRAME.setAttribute("src", ""); // stop playback
     document.body.style.overflow = "";
+    PLAY.focus(); // back to the button that opened the video
   }
 
   // open on click
