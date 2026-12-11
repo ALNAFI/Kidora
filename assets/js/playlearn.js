@@ -356,7 +356,12 @@
     return reverse ? arr.reverse() : arr;
   }
 
+  // Each call bumps the run id; delayed toggles from an older run are dropped,
+  // so a quick enter/leave/enter can't leave a card hidden.
+  let run = 0;
+
   function staggerToggle(elements, visible, reverseOrder = false) {
+    const id = ++run;
     order(elements, reverseOrder).forEach((el, i) => {
       if (prefersReducedMotion) {
         el.classList.toggle("playlearnS6-revealed", visible);
@@ -364,6 +369,7 @@
           el.classList.toggle("playlearnS6-visible", visible);
       } else {
         setTimeout(() => {
+          if (id !== run) return;
           el.classList.toggle("playlearnS6-revealed", visible);
           if (el.matches(EVENTS))
             el.classList.toggle("playlearnS6-visible", visible);
@@ -665,16 +671,18 @@
 
   // --- Scroll reveal (stagger) ---
   const revealTargets = SECTION.querySelectorAll(".js-playlearnS8-reveal");
+  let run = 0; // drops delayed toggles from an older enter/leave (same guard as S6)
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
+        const id = ++run;
         // Stagger when entering
         if (entry.isIntersecting) {
           const siblings = Array.from(revealTargets).sort(
             (a, b) => (+a.dataset.seq || 0) - (+b.dataset.seq || 0)
           );
           siblings.forEach((el, i) => {
-            const apply = () => el.classList.add("playlearnS8-revealed");
+            const apply = () => id === run && el.classList.add("playlearnS8-revealed");
             if (prefersReduced) apply();
             else setTimeout(apply, i * 120);
           });
@@ -684,7 +692,7 @@
             (a, b) => (+b.dataset.seq || 0) - (+a.dataset.seq || 0)
           );
           siblings.forEach((el, i) => {
-            const remove = () => el.classList.remove("playlearnS8-revealed");
+            const remove = () => id === run && el.classList.remove("playlearnS8-revealed");
             if (prefersReduced) remove();
             else setTimeout(remove, i * 80);
           });
