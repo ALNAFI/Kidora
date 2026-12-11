@@ -278,21 +278,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 800);
     }
 
-    if (document.readyState === "complete") {
-      setTimeout(hidePreloader, 100);
-    } else {
-      window.addEventListener("load", () => {
-        setTimeout(hidePreloader, 300);
-      });
-    }
-
-    setTimeout(() => {
-      if (preloader && !preloader.classList.contains("preloader-hidden")) {
-        hidePreloader();
-      }
-    }, 5000);
+    // Hide as soon as the HTML is ready. Waiting for window "load" (every image)
+    // kept the content hidden for several extra seconds on slow phones (LCP).
+    setTimeout(hidePreloader, 100);
   }
-  // Run once. initPreloader() itself waits for window "load" (or hides at once if the page is already loaded).
+  // Run once, when the HTML has been parsed.
   document.addEventListener("DOMContentLoaded", initPreloader);
 })();
 /*================================ End Preloader ================================*/
