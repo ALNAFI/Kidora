@@ -479,11 +479,11 @@
           <h2 class="mb-4 fw-bold">
             How can I help you, <span class="text-coral">Today?</span>
           </h2>
-          <form class="w-100" style="max-width: 600px" role="search">
-            <label for="searchInput" class="visually-hidden">Search the site</label>
+          <form class="w-100" style="max-width: 600px" role="search" action="our-blog.html" method="get">
+            <label for="searchInput" class="visually-hidden">Search blog posts</label>
             <input
               id="searchInput"
-              type="text"
+              type="search"
               class="search-input"
               placeholder="Search..."
               name="q"
@@ -746,6 +746,8 @@
                 <form
                   class="position-relative d-flex align-items-center"
                   role="search"
+                  action="our-blog.html"
+                  method="get"
                   aria-label="Search posts"
                 >
                   <label for="sidebar-search" class="visually-hidden">Search posts</label>
@@ -754,7 +756,7 @@
                     class="form-control eventdetails-search-input"
                     placeholder="Search here"
                     id="sidebar-search"
-                    name="search"
+                    name="q"
                   >
                   <button
                     class="btn eventdetails-search-btn"

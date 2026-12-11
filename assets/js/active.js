@@ -1249,3 +1249,40 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 })();
 /* ================================  End Quantity stepper (event registration) ================================  */
+
+/* ================================  Start Blog search (our-blog.html) ================================  */
+/*
+  Every search box submits to our-blog.html?q=words. Here the post cards are filtered:
+  a card stays visible when its text contains all the words. Works on any static host.
+*/
+(function () {
+  const grid = document.querySelector(".bloggrid-grid");
+  if (!grid) return;
+  const query = (new URLSearchParams(window.location.search).get("q") || "").trim();
+  if (!query) return;
+
+  const words = query.toLowerCase().split(/\s+/);
+  let found = 0;
+  grid.querySelectorAll(".bloggrid-card").forEach((card) => {
+    const text = card.textContent.toLowerCase();
+    card.hidden = !words.every((w) => text.includes(w));
+    if (!card.hidden) found++;
+  });
+
+  // The demo pagination makes no sense for a filtered list
+  const pager = document.querySelector(".bloggrid-pagination");
+  if (pager) pager.hidden = true;
+
+  // Result line: built with textContent, so the query is never treated as HTML
+  const info = document.createElement("p");
+  info.className = "bloggrid-search-info";
+  info.setAttribute("role", "status");
+  const label = found ? `${found} post${found > 1 ? "s" : ""} found for ` : "No posts found for ";
+  info.append(label, Object.assign(document.createElement("strong"), { textContent: `“${query}”` }), ". ");
+  info.append(Object.assign(document.createElement("a"), { href: "our-blog.html", textContent: "Show all posts" }));
+  grid.before(info);
+
+  // Show the words in the search box too
+  document.querySelectorAll('input[name="q"]').forEach((input) => (input.value = query));
+})();
+/* ================================  End Blog search (our-blog.html) ================================  */
