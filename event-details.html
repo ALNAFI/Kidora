@@ -769,56 +769,77 @@
               <!-- Registration -->
               <div id="event-registration" class="eventdetails-widget js-eventdetails-reveal">
                 <h4 class="eventdetails-widget-title">Registration</h4>
-                <form>
-                  <label for="reg-name" class="visually-hidden">Your name</label>
-                  <input
-                    type="text"
-                    class="form-control mb-3"
-                    placeholder="Your name"
-                    required
-                    name="name"
-                    id="reg-name"
-                    autocomplete="name"
-
-                  >
-                  <label for="reg-phone" class="visually-hidden">Phone number</label>
-                  <input
-                    type="tel"
-                    class="form-control mb-3"
-                    placeholder="Phone No"
-                    required
-                    name="phone"
-                    autocomplete="tel"
-                    id="reg-phone"
-                  >
-                  <label for="reg-email" class="visually-hidden">Email address</label>
-                  <input
-                    type="email"
-                    class="form-control mb-3"
-                    placeholder="Your Email"
-                    required
-                    name="email"
-                    autocomplete="email"
-                    id="reg-email"
-                  >
+                <form
+                  class="js-kidora-form"
+                  data-success="Thank you! Your registration has been received. We will email your tickets soon."
+                >
+                  <div class="mb-3 js-field">
+                    <label for="reg-name" class="visually-hidden">Your name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Your name"
+                      required
+                      name="name"
+                      id="reg-name"
+                      autocomplete="name"
+                    >
+                  </div>
+                  <div class="mb-3 js-field">
+                    <label for="reg-phone" class="visually-hidden">Phone number</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      placeholder="Phone No"
+                      required
+                      name="phone"
+                      autocomplete="tel"
+                      id="reg-phone"
+                    >
+                  </div>
+                  <div class="mb-3 js-field">
+                    <label for="reg-email" class="visually-hidden">Email address</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="Your Email"
+                      required
+                      name="email"
+                      autocomplete="email"
+                      id="reg-email"
+                    >
+                  </div>
                   <label for="reg-pass" class="visually-hidden">Pass type</label>
                   <select class="form-control mb-3" name="pass" id="reg-pass">
                     <option>Silver pass</option>
                     <option>Gold pass</option>
                     <option>Platinum pass</option>
                   </select>
-                  <div class="d-flex align-items-center gap-2 mb-3">
-                    <button type="button" class="btn btn-light" aria-label="Increase quantity">+</button>
-                    <span class="px-3 py-2 bg-light border rounded">01</span>
-                    <button type="button" class="btn btn-light" aria-label="Decrease quantity">-</button>
+                  <!-- Ticket quantity: the - / + buttons are wired up in active.js (Quantity stepper) -->
+                  <div class="d-flex align-items-center gap-2 mb-3 js-qty">
+                    <button type="button" class="btn btn-light js-qty-minus" aria-label="Decrease quantity">-</button>
+                    <label for="reg-qty" class="visually-hidden">Number of tickets</label>
+                    <input
+                      type="number"
+                      class="form-control text-center bg-light eventdetails-qty js-qty-input"
+                      id="reg-qty"
+                      name="quantity"
+                      value="1"
+                      min="1"
+                      max="10"
+                      inputmode="numeric"
+                    >
+                    <button type="button" class="btn btn-light js-qty-plus" aria-label="Increase quantity">+</button>
                   </div>
-                  <hr >
+                  <button type="submit" class="eventdetails-btn">
+                    Register Now <span aria-hidden="true">↗</span>
+                  </button>
                 </form>
               </div>
 
               <!-- Recent posts -->
               <div class="eventdetails-widget js-eventdetails-reveal">
-                <h4 class="eventdetails-widget-title">Resent Post</h4>
+                <h4 class="eventdetails-widget-title">Recent Posts</h4>
                 <ul class="list-unstyled m-0">
                   <li class="eventdetails-recent">
                     <a
@@ -976,7 +997,8 @@
                   aria-hidden="true"
                 >
                 <form
-                  class="footx-subscribe"
+                  class="footx-subscribe js-kidora-form"
+                  data-success="Thanks for subscribing!"
                   aria-label="Newsletter signup"
                 >
                   <label for="footx-email" class="visually-hidden">Email address</label>

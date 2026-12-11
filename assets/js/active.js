@@ -1118,3 +1118,134 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("DOMContentLoaded", () => reveal());
 })();
 /* ========== End programDetails (700) ========== */
+
+/* ================================  Start Forms (validation + feedback) ================================  */
+/*
+  Every form with the class "js-kidora-form" gets:
+  - checks for required fields, email and phone format, with an error message under each field;
+  - a success message after a valid submit (text from the form's data-success attribute).
+
+  The template has no server code, so by default a valid form only shows the success
+  message. To send the data somewhere, add data-endpoint="https://..." to the <form>
+  (for example a form service URL): the fields are then POSTed there with fetch().
+*/
+(function () {
+  const forms = document.querySelectorAll(".js-kidora-form");
+  if (!forms.length) return;
+
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const PHONE = /^\+?[\d\s().-]{7,20}$/;
+
+  // Returns an error message for one field, or "" when it is valid
+  function check(field) {
+    const value = field.value.trim();
+    if (field.required && !value)
+      return field.dataset.error || (field.type === "email" ? "Please enter your email address." : "This field is required.");
+    if (value && field.type === "email" && !EMAIL.test(value)) return "Please enter a valid email address.";
+    if (value && field.type === "tel" && !PHONE.test(value)) return "Please enter a valid phone number.";
+    if (value && field.type === "number" && !field.checkValidity())
+      return `Please enter a number from ${field.min || 0} to ${field.max || "any"}.`;
+    return "";
+  }
+
+  // Shows or clears the message for one field. Single-field forms (newsletters) use the
+  // status line under the form instead, so their compact layout is not pushed around.
+  function showFieldError(form, field, message) {
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    if (form.kidoraSingle) return;
+    const id = field.id + "-error";
+    let el = document.getElementById(id);
+    if (!el && message) {
+      el = document.createElement("span");
+      el.id = id;
+      el.className = "form-error-msg";
+      // inside a .js-field wrapper if there is one; after the <label> when it wraps the field
+      const wrap = field.closest(".js-field");
+      if (wrap) wrap.appendChild(el);
+      else (field.closest("label") || field).insertAdjacentElement("afterend", el);
+      field.setAttribute("aria-describedby", id);
+    }
+    if (el) el.textContent = message;
+  }
+
+  function setStatus(form, message, type) {
+    form.kidoraStatus.textContent = message;
+    form.kidoraStatus.className = "form-status" + (type ? " form-status--" + type : "");
+  }
+
+  forms.forEach((form) => {
+    form.noValidate = true; // our messages replace the browser's bubbles
+    const fields = [...form.querySelectorAll("input, select, textarea")].filter((f) => f.name && f.type !== "hidden");
+    form.kidoraSingle = fields.length === 1;
+
+    // One status line per form, placed right after it (polite live region for screen readers)
+    form.kidoraStatus = document.createElement("p");
+    form.kidoraStatus.setAttribute("role", "status");
+    form.kidoraStatus.className = "form-status";
+    form.insertAdjacentElement("afterend", form.kidoraStatus);
+
+    // Re-check a field while the user fixes it
+    fields.forEach((f) =>
+      f.addEventListener("input", () => {
+        if (f.getAttribute("aria-invalid") === "true") {
+          const msg = check(f);
+          showFieldError(form, f, msg);
+          if (form.kidoraSingle && !msg) setStatus(form, "");
+        }
+      })
+    );
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let firstInvalid = null;
+      fields.forEach((f) => {
+        const msg = check(f);
+        showFieldError(form, f, msg);
+        if (msg && !firstInvalid) firstInvalid = f;
+      });
+      if (firstInvalid) {
+        setStatus(form, form.kidoraSingle ? check(firstInvalid) : "Please fix the highlighted fields.", "error");
+        firstInvalid.focus();
+        return;
+      }
+
+      const button = form.querySelector('[type="submit"]');
+      if (form.dataset.endpoint) {
+        if (button) button.disabled = true;
+        try {
+          const res = await fetch(form.dataset.endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+        } catch (err) {
+          console.warn("Kidora form: sending failed", err);
+          setStatus(form, "Sorry, your message could not be sent. Please try again later.", "error");
+          return;
+        } finally {
+          if (button) button.disabled = false;
+        }
+      }
+      form.reset();
+      fields.forEach((f) => f.removeAttribute("aria-invalid"));
+      setStatus(form, form.dataset.success || "Thank you! Your message has been sent.", "success");
+    });
+  });
+})();
+/* ================================  End Forms (validation + feedback) ================================  */
+
+/* ================================  Start Quantity stepper (event registration) ================================  */
+// The - / + buttons next to a number input (markup: .js-qty > .js-qty-minus, .js-qty-input, .js-qty-plus)
+(function () {
+  document.querySelectorAll(".js-qty").forEach((box) => {
+    const input = box.querySelector(".js-qty-input");
+    if (!input) return;
+    const min = Number(input.min) || 1;
+    const max = Number(input.max) || 99;
+    const step = (delta) => {
+      const value = Math.min(max, Math.max(min, (parseInt(input.value, 10) || min) + delta));
+      input.value = value;
+      input.dispatchEvent(new Event("input", { bubbles: true })); // clears a shown error
+    };
+    box.querySelector(".js-qty-minus")?.addEventListener("click", () => step(-1));
+    box.querySelector(".js-qty-plus")?.addEventListener("click", () => step(1));
+  });
+})();
+/* ================================  End Quantity stepper (event registration) ================================  */

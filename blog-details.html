@@ -774,7 +774,11 @@
                   Your email address will not be published. Required fields are
                   marked *
                 </p>
-                <form id="reply-form" class="blogdetails-reply-form js-blogdetails-reveal">
+                <form
+                  id="reply-form"
+                  class="blogdetails-reply-form js-blogdetails-reveal js-kidora-form"
+                  data-success="Thanks! Your comment will appear after a quick review."
+                >
                   <div class="row g-3">
                     <div class="col-12 col-md-6">
                       <label for="reply-name" class="visually-hidden">Your name *</label>
@@ -1044,7 +1048,8 @@
                   aria-hidden="true"
                 >
                 <form
-                  class="footx-subscribe"
+                  class="footx-subscribe js-kidora-form"
+                  data-success="Thanks for subscribing!"
                   aria-label="Newsletter signup"
                 >
                   <label for="footx-email" class="visually-hidden">Email address</label>

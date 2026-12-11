@@ -4821,6 +4821,9 @@ html.lenis {
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   white-space: nowrap;
 }
+.eventdetails-qty {
+  width: 4.5rem;
+}
 .eventdetails-btn:hover {
   transform: translateY(-2px);
   background: #ff5e53;
@@ -5561,3 +5564,55 @@ eventdetails-btn-primary:hover::before {
   }
 }
 /* ====================End ProgramGrid 6000 ==================== */
+
+/* ================================ Start Forms (validation + feedback) ================================ */
+/* Messages added by the forms script in active.js (class "js-kidora-form" on a <form>). */
+.js-kidora-form [aria-invalid="true"] {
+  outline: 2px solid #d93025;
+  outline-offset: 1px;
+}
+
+/* Error under a field */
+.form-error-msg {
+  display: block;
+  margin-top: 0.35rem;
+  color: #c5221f;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.form-error-msg:empty {
+  display: none;
+}
+
+/* Status line under the form: success or "please fix" message */
+.form-status {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.form-status:empty {
+  display: none;
+}
+.form-status--success {
+  color: #1e7b34;
+}
+.form-status--error {
+  color: #c5221f;
+}
+
+/* Forms on dark backgrounds (footer, private nanny admission): lighter colours keep contrast */
+.footx .form-status--success,
+.privatenannyS7 .form-status--success {
+  color: #9be7a7;
+}
+.footx .form-status--error,
+.footx .form-error-msg,
+.privatenannyS7 .form-status--error,
+.privatenannyS7 .form-error-msg {
+  color: #ffb4ab;
+}
+.footx .js-kidora-form [aria-invalid="true"],
+.privatenannyS7 .js-kidora-form [aria-invalid="true"] {
+  outline-color: #ffb4ab;
+}
+/* ================================ End Forms (validation + feedback) ================================ */

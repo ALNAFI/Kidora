@@ -1630,7 +1630,8 @@
   gap: 1rem;
 }
 
-.privatenannyS7-fieldRow input {
+/* each input sits in a .privatenannyS7-field wrapper that also holds its error message */
+.privatenannyS7-field {
   flex: 1 1 calc(50% - 0.5rem);
   min-width: 220px;
 }

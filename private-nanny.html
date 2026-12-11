@@ -1212,49 +1212,57 @@
 
                 <!-- Form -->
                 <form
-                  class="privatenannyS7-form"
-                  action="#"
+                  class="privatenannyS7-form js-kidora-form"
                   method="post"
+                  data-success="Thank you! Your application has been received. We will contact you soon."
                 >
                   <div class="privatenannyS7-fields">
                     <div class="privatenannyS7-fieldRow">
-                      <label for="pn-child-name" class="visually-hidden">Child's name</label>
-                      <input
-                        type="text"
-                        name="childName"
-                        placeholder="Child's Name"
-                        class="form-control privatenannyS7-input"
-                        id="pn-child-name"
-                        required
-                      >
-                      <label for="pn-dob" class="visually-hidden">Date of birth</label>
-                      <input
-                        type="text"
-                        name="dob"
-                        placeholder="mm/dd/yyyy"
-                        class="form-control privatenannyS7-input"
-                        id="pn-dob"
-                      >
+                      <div class="privatenannyS7-field js-field">
+                        <label for="pn-child-name" class="visually-hidden">Child's name</label>
+                        <input
+                          type="text"
+                          name="childName"
+                          placeholder="Child's Name"
+                          class="form-control privatenannyS7-input"
+                          id="pn-child-name"
+                          required
+                        >
+                      </div>
+                      <div class="privatenannyS7-field js-field">
+                        <label for="pn-dob" class="visually-hidden">Date of birth</label>
+                        <input
+                          type="text"
+                          name="dob"
+                          placeholder="mm/dd/yyyy"
+                          class="form-control privatenannyS7-input"
+                          id="pn-dob"
+                        >
+                      </div>
                     </div>
                     <div class="privatenannyS7-fieldRow">
-                      <label for="pn-email" class="visually-hidden">Parent email</label>
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder="Your Email"
-                        class="form-control privatenannyS7-input"
-                        autocomplete="email"
-                        id="pn-email"
-                        required
-                      >
-                      <label for="pn-grade" class="visually-hidden">Grade level</label>
-                      <input
-                        type="text"
-                        name="grade"
-                        placeholder="Grade Level"
-                        class="form-control privatenannyS7-input"
-                        id="pn-grade"
-                      >
+                      <div class="privatenannyS7-field js-field">
+                        <label for="pn-email" class="visually-hidden">Parent email</label>
+                        <input
+                          type="email"
+                          name="email"
+                          placeholder="Your Email"
+                          class="form-control privatenannyS7-input"
+                          autocomplete="email"
+                          id="pn-email"
+                          required
+                        >
+                      </div>
+                      <div class="privatenannyS7-field js-field">
+                        <label for="pn-grade" class="visually-hidden">Grade level</label>
+                        <input
+                          type="text"
+                          name="grade"
+                          placeholder="Grade Level"
+                          class="form-control privatenannyS7-input"
+                          id="pn-grade"
+                        >
+                      </div>
                     </div>
                     <div class="privatenannyS7-fieldRow">
                       <label for="pn-address" class="visually-hidden">Parent's address</label>
@@ -1935,7 +1943,8 @@
                   aria-hidden="true"
                 >
                 <form
-                  class="footx-subscribe"
+                  class="footx-subscribe js-kidora-form"
+                  data-success="Thanks for subscribing!"
                   aria-label="Newsletter signup"
                 >
                   <label for="footx-email" class="visually-hidden">Email address</label>
