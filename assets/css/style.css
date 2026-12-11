@@ -52,6 +52,17 @@ body {
 }
 /* ================================End Global Inter Font Application ================================ */
 
+/* ================================Start Images ================================ */
+/* Every <img> carries its real width/height attributes so the browser can reserve
+   space before it loads (no layout shift). These two lines keep the CSS in charge of
+   the displayed size: a class that sets only width or only height still scales the
+   image proportionally, as before. */
+img {
+  width: auto;
+  height: auto;
+}
+/* ================================End Images ================================ */
+
 /* ================================Start Lenis ================================ */
 html.lenis {
   height: auto;
