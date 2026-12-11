@@ -1222,6 +1222,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
           if (button) button.disabled = false;
         }
+      } else {
+        console.info(
+          "Kidora form: the form was validated, but nothing was sent because no data-endpoint is set. " +
+            "See the documentation, section \"Forms\", to connect a form service."
+        );
       }
       form.reset();
       fields.forEach((f) => f.removeAttribute("aria-invalid"));
