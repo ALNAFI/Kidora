@@ -4,206 +4,215 @@
 window.Kidora = window.Kidora || {};
 
 /* ================================ Start Parallax effect for hero background ================================ */
-function initParallax() {
-  const heroBg = document.querySelector(".hero-bg");
+// Scoped in an IIFE so nothing leaks into the global scope.
+(function () {
+  function initParallax() {
+    const heroBg = document.querySelector(".hero-bg");
 
-  if (heroBg) {
-    let ticking = false;
+    if (heroBg) {
+      let ticking = false;
 
-    function updateParallax() {
-      const scrolled = window.pageYOffset;
-      const parallaxSpeed = 0.5;
+      function updateParallax() {
+        const scrolled = window.pageYOffset;
+        const parallaxSpeed = 0.5;
 
-      heroBg.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
-      ticking = false;
-    }
-
-    function requestTick() {
-      if (!ticking) {
-        requestAnimationFrame(updateParallax);
-        ticking = true;
+        heroBg.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+        ticking = false;
       }
-    }
 
-    window.addEventListener("scroll", requestTick, { passive: true });
+      function requestTick() {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener("scroll", requestTick, { passive: true });
+    }
   }
-}
-document.addEventListener("DOMContentLoaded", initParallax);
+  document.addEventListener("DOMContentLoaded", initParallax);
+})();
 /* ================================ End Parallax effect for hero background ================================ */
 
 /* ================================ Scroll to Top ================================ */
-const scrollButton = document.getElementById("scrollTopButton");
-const topDistance = 600;
-if (scrollButton) {
-  window.addEventListener("scroll", () => {
-    if (
-      document.body.scrollTop > topDistance ||
-      document.documentElement.scrollTop > topDistance
-    ) {
-      scrollButton.classList.add("scrolltop-show");
-      scrollButton.classList.remove("scrolltop-hide");
-    } else {
-      scrollButton.classList.add("scrolltop-hide");
-      scrollButton.classList.remove("scrolltop-show");
-    }
-  });
-  scrollButton.addEventListener("click", () => {
-    if (window.lenis && typeof window.lenis.scrollTo === "function") {
-      try {
-        window.lenis.scrollTo(0, { immediate: false, lock: false });
-        return;
-      } catch (_) {
+// Scoped in an IIFE so nothing leaks into the global scope.
+(function () {
+  const scrollButton = document.getElementById("scrollTopButton");
+  const topDistance = 600;
+  if (scrollButton) {
+    window.addEventListener("scroll", () => {
+      if (
+        document.body.scrollTop > topDistance ||
+        document.documentElement.scrollTop > topDistance
+      ) {
+        scrollButton.classList.add("scrolltop-show");
+        scrollButton.classList.remove("scrolltop-hide");
+      } else {
+        scrollButton.classList.add("scrolltop-hide");
+        scrollButton.classList.remove("scrolltop-show");
       }
+    });
+    scrollButton.addEventListener("click", () => {
+      if (window.lenis && typeof window.lenis.scrollTo === "function") {
+        try {
+          window.lenis.scrollTo(0, { immediate: false, lock: false });
+          return;
+        } catch (_) {
+        }
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    });
+    function updateScrollProgress() {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const scrollPercent = (scrollY / (documentHeight - windowHeight)) * 100;
+      scrollButton.style.setProperty("--scroll-progress", `${scrollPercent}%`);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-  });
-  function updateScrollProgress() {
-    const scrollY = window.scrollY;
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-    const scrollPercent = (scrollY / (documentHeight - windowHeight)) * 100;
-    scrollButton.style.setProperty("--scroll-progress", `${scrollPercent}%`);
+    window.addEventListener("scroll", updateScrollProgress);
   }
-  window.addEventListener("scroll", updateScrollProgress);
-}
+})();
 /* ================================ End Scroll to Top ================================ */
 
 /* ================================ Start Lenis ================================ */
-// Lenis 1.1.13 options. duration = seconds per wheel/keyboard scroll animation (lower = snappier).
-// syncTouch: false keeps native scrolling on touch devices (no lag on phones/tablets).
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  syncTouch: false,
-});
-window.lenis = lenis;
-try {
-  const root = document.documentElement;
-  const body = document.body;
-  if (getComputedStyle(root).scrollBehavior !== "auto")
-    root.style.scrollBehavior = "auto";
-  if (getComputedStyle(body).scrollBehavior !== "auto")
-    body.style.scrollBehavior = "auto";
-} catch (_) {}
-// Smooth keyboard scrolling (Arrow/Page/Home/End/Space) through Lenis.
-// Keys pressed on interactive elements are left alone so Space/Enter still activate
-// buttons and links, and arrows still work in selects, tabs and form fields.
-const LENIS_KEY_IGNORE =
-  'a[href], button, input, select, textarea, summary, label, iframe, ' +
-  '[role="button"], [role="tab"], [role="dialog"], [tabindex], [contenteditable]';
-window.addEventListener(
-  "keydown",
-  (ev) => {
-    // Leave browser shortcuts (e.g. Alt+Home) and keys already handled elsewhere untouched.
-    if (ev.defaultPrevented || ev.ctrlKey || ev.altKey || ev.metaKey) return;
-    const targetEl = ev.target;
-    if (
-      targetEl instanceof Element &&
-      (targetEl.closest(LENIS_KEY_IGNORE) || targetEl.isContentEditable)
-    )
-      return;
-    const docEl = document.documentElement;
-    const maxScroll = docEl.scrollHeight - window.innerHeight;
-    const current = window.scrollY || docEl.scrollTop || 0;
-    const isHeld = ev.repeat === true;
-    const arrowBase = 100;
-    const arrowStep = Math.round(arrowBase * (isHeld ? 2.5 : 1));
-    const pageBase = Math.max(100, Math.floor(window.innerHeight * 0.9));
-    const pageStep = Math.round(pageBase * (isHeld ? 1.4 : 1));
-    let target = null;
-    switch (ev.key) {
-      case "ArrowDown":
-        target = Math.min(current + arrowStep, maxScroll);
-        break;
-      case "ArrowUp":
-        target = Math.max(current - arrowStep, 0);
-        break;
-      case "PageDown":
-        target = Math.min(current + pageStep, maxScroll);
-        break;
-      case "PageUp":
-        target = Math.max(current - pageStep, 0);
-        break;
-      case "Home":
-        target = 0;
-        break;
-      case "End":
-        target = maxScroll;
-        break;
-      case " ":
-        target = ev.shiftKey
-          ? Math.max(current - pageStep, 0)
-          : Math.min(current + pageStep, maxScroll);
-        break;
-      default:
-        break;
-    }
-    if (target !== null) {
-      ev.preventDefault();
-      try {
-        lenis.scrollTo(target);
-      } catch (_) {
-        window.scrollTo({ top: target, left: 0, behavior: "smooth" });
-      }
-    }
-  },
-  { passive: false }
-);
-(() => {
-  let pausedByScrollbar = false;
-  const EDGE_THRESHOLD_PX = 24;
-
-  function isNearRightEdge(evt) {
-    return window.innerWidth - evt.clientX <= EDGE_THRESHOLD_PX;
-  }
-
-  function pauseLenisForScrollbar() {
-    if (!pausedByScrollbar) {
-      pausedByScrollbar = true;
-      try {
-        lenis.stop && lenis.stop();
-      } catch (_) {}
-    }
-  }
-  function resumeLenisAfterScrollbar() {
-    if (pausedByScrollbar) {
-      pausedByScrollbar = false;
-      try {
-        const y = window.scrollY || document.documentElement.scrollTop || 0;
-        if (typeof lenis.scrollTo === "function") {
-          lenis.scrollTo(y, { immediate: true });
-        }
-      } catch (_) {}
-      try {
-        lenis.start && lenis.start();
-      } catch (_) {}
-    }
-  }
+// Scoped in an IIFE; the instance is shared on purpose as window.lenis.
+(function () {
+  // Lenis 1.1.13 options. duration = seconds per wheel/keyboard scroll animation (lower = snappier).
+  // syncTouch: false keeps native scrolling on touch devices (no lag on phones/tablets).
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    syncTouch: false,
+  });
+  window.lenis = lenis;
+  try {
+    const root = document.documentElement;
+    const body = document.body;
+    if (getComputedStyle(root).scrollBehavior !== "auto")
+      root.style.scrollBehavior = "auto";
+    if (getComputedStyle(body).scrollBehavior !== "auto")
+      body.style.scrollBehavior = "auto";
+  } catch (_) {}
+  // Smooth keyboard scrolling (Arrow/Page/Home/End/Space) through Lenis.
+  // Keys pressed on interactive elements are left alone so Space/Enter still activate
+  // buttons and links, and arrows still work in selects, tabs and form fields.
+  const LENIS_KEY_IGNORE =
+    'a[href], button, input, select, textarea, summary, label, iframe, ' +
+    '[role="button"], [role="tab"], [role="dialog"], [tabindex], [contenteditable]';
   window.addEventListener(
-    "pointerdown",
-    (e) => {
-      if (e.isPrimary !== false && e.button === 0 && isNearRightEdge(e)) {
-        pauseLenisForScrollbar();
+    "keydown",
+    (ev) => {
+      // Leave browser shortcuts (e.g. Alt+Home) and keys already handled elsewhere untouched.
+      if (ev.defaultPrevented || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+      const targetEl = ev.target;
+      if (
+        targetEl instanceof Element &&
+        (targetEl.closest(LENIS_KEY_IGNORE) || targetEl.isContentEditable)
+      )
+        return;
+      const docEl = document.documentElement;
+      const maxScroll = docEl.scrollHeight - window.innerHeight;
+      const current = window.scrollY || docEl.scrollTop || 0;
+      const isHeld = ev.repeat === true;
+      const arrowBase = 100;
+      const arrowStep = Math.round(arrowBase * (isHeld ? 2.5 : 1));
+      const pageBase = Math.max(100, Math.floor(window.innerHeight * 0.9));
+      const pageStep = Math.round(pageBase * (isHeld ? 1.4 : 1));
+      let target = null;
+      switch (ev.key) {
+        case "ArrowDown":
+          target = Math.min(current + arrowStep, maxScroll);
+          break;
+        case "ArrowUp":
+          target = Math.max(current - arrowStep, 0);
+          break;
+        case "PageDown":
+          target = Math.min(current + pageStep, maxScroll);
+          break;
+        case "PageUp":
+          target = Math.max(current - pageStep, 0);
+          break;
+        case "Home":
+          target = 0;
+          break;
+        case "End":
+          target = maxScroll;
+          break;
+        case " ":
+          target = ev.shiftKey
+            ? Math.max(current - pageStep, 0)
+            : Math.min(current + pageStep, maxScroll);
+          break;
+        default:
+          break;
+      }
+      if (target !== null) {
+        ev.preventDefault();
+        try {
+          lenis.scrollTo(target);
+        } catch (_) {
+          window.scrollTo({ top: target, left: 0, behavior: "smooth" });
+        }
       }
     },
-    { capture: true }
+    { passive: false }
   );
+  (() => {
+    let pausedByScrollbar = false;
+    const EDGE_THRESHOLD_PX = 24;
 
-  window.addEventListener("pointerup", resumeLenisAfterScrollbar, {
-    capture: true,
-  });
-  window.addEventListener("pointercancel", resumeLenisAfterScrollbar, {
-    capture: true,
-  });
-  window.addEventListener("blur", resumeLenisAfterScrollbar);
-})();
+    function isNearRightEdge(evt) {
+      return window.innerWidth - evt.clientX <= EDGE_THRESHOLD_PX;
+    }
 
-function raf(time) {
-  lenis.raf(time);
+    function pauseLenisForScrollbar() {
+      if (!pausedByScrollbar) {
+        pausedByScrollbar = true;
+        try {
+          lenis.stop && lenis.stop();
+        } catch (_) {}
+      }
+    }
+    function resumeLenisAfterScrollbar() {
+      if (pausedByScrollbar) {
+        pausedByScrollbar = false;
+        try {
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          if (typeof lenis.scrollTo === "function") {
+            lenis.scrollTo(y, { immediate: true });
+          }
+        } catch (_) {}
+        try {
+          lenis.start && lenis.start();
+        } catch (_) {}
+      }
+    }
+    window.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.isPrimary !== false && e.button === 0 && isNearRightEdge(e)) {
+          pauseLenisForScrollbar();
+        }
+      },
+      { capture: true }
+    );
+
+    window.addEventListener("pointerup", resumeLenisAfterScrollbar, {
+      capture: true,
+    });
+    window.addEventListener("pointercancel", resumeLenisAfterScrollbar, {
+      capture: true,
+    });
+    window.addEventListener("blur", resumeLenisAfterScrollbar);
+  })();
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
   requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
+})();
 /* ================================ End Lenis ================================ */
 
 /* ================================  Start Magnet cursor ================================  */
@@ -246,233 +255,239 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ================================ End Magnet cursor ================================ */
 
 /*================================ Start Preloader ================================*/
-function initPreloader() {
-  const preloader = document.getElementById("preloader");
-  const mainContent = document.getElementById("main-content");
+// Scoped in an IIFE so nothing leaks into the global scope.
+(function () {
+  function initPreloader() {
+    const preloader = document.getElementById("preloader");
+    const mainContent = document.getElementById("main-content");
 
-  function hidePreloader() {
-    if (!preloader || preloader.classList.contains("preloader-hidden")) {
-      return;
+    function hidePreloader() {
+      if (!preloader || preloader.classList.contains("preloader-hidden")) {
+        return;
+      }
+      preloader.style.transition =
+        "opacity 0.8s ease-out, visibility 0.8s ease-out";
+      preloader.classList.add("preloader-hidden");
+
+      if (mainContent) {
+        mainContent.style.transition =
+          "opacity 0.8s ease-in, visibility 0.8s ease-in";
+        mainContent.classList.remove("main-content-hidden");
+        mainContent.classList.add("main-content-visible");
+      }
+
+      setTimeout(() => {
+        if (preloader) {
+          preloader.style.display = "none";
+        }
+      }, 800);
     }
-    preloader.style.transition =
-      "opacity 0.8s ease-out, visibility 0.8s ease-out";
-    preloader.classList.add("preloader-hidden");
 
-    if (mainContent) {
-      mainContent.style.transition =
-        "opacity 0.8s ease-in, visibility 0.8s ease-in";
-      mainContent.classList.remove("main-content-hidden");
-      mainContent.classList.add("main-content-visible");
+    if (document.readyState === "complete") {
+      setTimeout(hidePreloader, 100);
+    } else {
+      window.addEventListener("load", () => {
+        setTimeout(hidePreloader, 300);
+      });
     }
 
     setTimeout(() => {
-      if (preloader) {
-        preloader.style.display = "none";
+      if (preloader && !preloader.classList.contains("preloader-hidden")) {
+        hidePreloader();
       }
-    }, 800);
+    }, 5000);
   }
-
-  if (document.readyState === "complete") {
-    setTimeout(hidePreloader, 100);
-  } else {
-    window.addEventListener("load", () => {
-      setTimeout(hidePreloader, 300);
-    });
-  }
-
-  setTimeout(() => {
-    if (preloader && !preloader.classList.contains("preloader-hidden")) {
-      hidePreloader();
-    }
-  }, 5000);
-}
-// Run once. initPreloader() itself waits for window "load" (or hides at once if the page is already loaded).
-document.addEventListener("DOMContentLoaded", initPreloader);
+  // Run once. initPreloader() itself waits for window "load" (or hides at once if the page is already loaded).
+  document.addEventListener("DOMContentLoaded", initPreloader);
+})();
 /*================================ End Preloader ================================*/
 /* ================================  Start Cookie Alert ================================  */
-class KidoraCookieAlert {
-  constructor() {
-    this.banner = null;
-    this.storageKey = "kidora_cookie_consent";
-    this.showDelay = 2000; 
-    this.init();
-  }
-  init() {
-    const isForceShow =
-      (location.pathname || "").toLowerCase().includes("index.html") ||
-      (location.pathname || "").toLowerCase().includes("play-learn.html") ||
-      (location.pathname || "").toLowerCase().includes("private-nanny.html") ||
-      (location.pathname || "").toLowerCase().includes("pre-school.html");
-    const existing = document.getElementById("kidora-cookie-alert");
-    if (existing) {
-      this.banner = existing;
+// Scoped in an IIFE; public API: window.kidoraCookieAlert, window.resetCookieConsent(), window.hasAcceptedCookies().
+(function () {
+  class KidoraCookieAlert {
+    constructor() {
+      this.banner = null;
+      this.storageKey = "kidora_cookie_consent";
+      this.showDelay = 2000; 
+      this.init();
+    }
+    init() {
+      const isForceShow =
+        (location.pathname || "").toLowerCase().includes("index.html") ||
+        (location.pathname || "").toLowerCase().includes("play-learn.html") ||
+        (location.pathname || "").toLowerCase().includes("private-nanny.html") ||
+        (location.pathname || "").toLowerCase().includes("pre-school.html");
+      const existing = document.getElementById("kidora-cookie-alert");
+      if (existing) {
+        this.banner = existing;
+        this.addEventListeners();
+      }
+
+      // Respect a saved choice (accepted / declined / dismissed) on every page, home pages included.
+      if (this.hasConsent()) return;
+
+      // Home pages: wait for the preloader to finish before showing the banner.
+      if (isForceShow) {
+        if (!this.banner) this.createBanner();
+
+        const preloader = document.getElementById("preloader");
+        const isHidden = (el) => {
+          if (!el) return true;
+          if (el.classList && el.classList.contains("preloader-hidden"))
+            return true;
+          const cs = window.getComputedStyle(el);
+          return (
+            cs.display === "none" ||
+            cs.visibility === "hidden" ||
+            cs.opacity === "0"
+          );
+        };
+
+        const showAfterPreloader = () => {
+          const prev = this.showDelay;
+          this.showDelay = 2000; 
+          this.showBanner();
+          this.showDelay = prev;
+        };
+
+        if (isHidden(preloader)) {
+          showAfterPreloader();
+        } else {
+          const start = Date.now();
+          const maxWait = 6000;
+          const timer = setInterval(() => {
+            if (isHidden(preloader) || Date.now() - start > maxWait) {
+              clearInterval(timer);
+              showAfterPreloader();
+            }
+          }, 120);
+        }
+        return;
+      }
+      if (!this.banner) this.createBanner();
+      this.showBanner();
+    }
+
+    createBanner() {
+      const existing = document.getElementById("kidora-cookie-alert");
+      if (existing) {
+        this.banner = existing;
+        return;
+      }
+
+      const bannerHTML = `
+        <div id="kidora-cookie-alert" class="cookie-alert">
+          <div class="cookie-alert-content">
+            <div class="cookie-alert-header">
+              <div class="cookie-alert-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 class="cookie-alert-title">🍪 Cookie Consent</h3>
+            </div>
+          
+            <p class="cookie-alert-text">
+              We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
+              By clicking "Accept All", you consent to our use of cookies.
+            </p>
+          
+            <div class="cookie-alert-actions">
+              <button id="cookie-decline" class="cookie-alert-btn cookie-alert-btn-secondary">
+                Decline
+              </button>
+              <button id="cookie-accept" class="cookie-alert-btn cookie-alert-btn-primary">
+                Accept All
+              </button>
+            </div>
+          
+            <button id="cookie-close" class="cookie-alert-close" aria-label="Close cookie banner">
+              ×
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML("beforeend", bannerHTML);
+      this.banner = document.getElementById("kidora-cookie-alert");
       this.addEventListeners();
     }
-
-    // Respect a saved choice (accepted / declined / dismissed) on every page, home pages included.
-    if (this.hasConsent()) return;
-
-    // Home pages: wait for the preloader to finish before showing the banner.
-    if (isForceShow) {
-      if (!this.banner) this.createBanner();
-
-      const preloader = document.getElementById("preloader");
-      const isHidden = (el) => {
-        if (!el) return true;
-        if (el.classList && el.classList.contains("preloader-hidden"))
-          return true;
-        const cs = window.getComputedStyle(el);
-        return (
-          cs.display === "none" ||
-          cs.visibility === "hidden" ||
-          cs.opacity === "0"
-        );
-      };
-
-      const showAfterPreloader = () => {
-        const prev = this.showDelay;
-        this.showDelay = 2000; 
-        this.showBanner();
-        this.showDelay = prev;
-      };
-
-      if (isHidden(preloader)) {
-        showAfterPreloader();
-      } else {
-        const start = Date.now();
-        const maxWait = 6000;
-        const timer = setInterval(() => {
-          if (isHidden(preloader) || Date.now() - start > maxWait) {
-            clearInterval(timer);
-            showAfterPreloader();
-          }
-        }, 120);
-      }
-      return;
+    addEventListeners() {
+      const acceptBtn = document.getElementById("cookie-accept");
+      const declineBtn = document.getElementById("cookie-decline");
+      const closeBtn = document.getElementById("cookie-close");
+      acceptBtn.addEventListener("click", () => this.handleAccept());
+      declineBtn.addEventListener("click", () => this.handleDecline());
+      closeBtn.addEventListener("click", () => this.handleClose());
     }
-    if (!this.banner) this.createBanner();
-    this.showBanner();
-  }
-
-  createBanner() {
-    const existing = document.getElementById("kidora-cookie-alert");
-    if (existing) {
-      this.banner = existing;
-      return;
-    }
-
-    const bannerHTML = `
-      <div id="kidora-cookie-alert" class="cookie-alert">
-        <div class="cookie-alert-content">
-          <div class="cookie-alert-header">
-            <div class="cookie-alert-icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
-              </svg>
-            </div>
-            <h3 class="cookie-alert-title">🍪 Cookie Consent</h3>
-          </div>
-          
-          <p class="cookie-alert-text">
-            We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
-            By clicking "Accept All", you consent to our use of cookies.
-          </p>
-          
-          <div class="cookie-alert-actions">
-            <button id="cookie-decline" class="cookie-alert-btn cookie-alert-btn-secondary">
-              Decline
-            </button>
-            <button id="cookie-accept" class="cookie-alert-btn cookie-alert-btn-primary">
-              Accept All
-            </button>
-          </div>
-          
-          <button id="cookie-close" class="cookie-alert-close" aria-label="Close cookie banner">
-            ×
-          </button>
-        </div>
-      </div>
-    `;
-    document.body.insertAdjacentHTML("beforeend", bannerHTML);
-    this.banner = document.getElementById("kidora-cookie-alert");
-    this.addEventListeners();
-  }
-  addEventListeners() {
-    const acceptBtn = document.getElementById("cookie-accept");
-    const declineBtn = document.getElementById("cookie-decline");
-    const closeBtn = document.getElementById("cookie-close");
-    acceptBtn.addEventListener("click", () => this.handleAccept());
-    declineBtn.addEventListener("click", () => this.handleDecline());
-    closeBtn.addEventListener("click", () => this.handleClose());
-  }
-  showBanner() {
-    setTimeout(() => {
-      if (this.banner) {
-        this.banner.classList.add("show");
-        setTimeout(() => {
-          this.banner.classList.add("pulse");
-        }, 3000);
-      }
-    }, this.showDelay);
-  }
-  hideBanner() {
-    if (this.banner) {
-      this.banner.classList.remove("show", "pulse");
+    showBanner() {
       setTimeout(() => {
         if (this.banner) {
-          this.banner.remove();
-          this.banner = null;
+          this.banner.classList.add("show");
+          setTimeout(() => {
+            this.banner.classList.add("pulse");
+          }, 3000);
         }
-      }, 400);
+      }, this.showDelay);
+    }
+    hideBanner() {
+      if (this.banner) {
+        this.banner.classList.remove("show", "pulse");
+        setTimeout(() => {
+          if (this.banner) {
+            this.banner.remove();
+            this.banner = null;
+          }
+        }, 400);
+      }
+    }
+    handleAccept() {
+      this.setConsent("accepted");
+      this.hideBanner();
+      this.enableAnalytics();
+    }
+    handleDecline() {
+      this.setConsent("declined");
+      this.hideBanner();
+      this.disableAnalytics();
+    }
+    handleClose() {
+      this.setConsent("dismissed");
+      this.hideBanner();
+    }
+    hasConsent() {
+      return localStorage.getItem(this.storageKey) !== null;
+    }
+    setConsent(value) {
+      localStorage.setItem(this.storageKey, value);
+      localStorage.setItem(this.storageKey + "_date", new Date().toISOString());
+    }
+    getConsent() {
+      return localStorage.getItem(this.storageKey);
+    }
+    enableAnalytics() {
+    }
+    disableAnalytics() {
+    }
+    resetConsent() {
+      localStorage.removeItem(this.storageKey);
+      localStorage.removeItem(this.storageKey + "_date");
+    }
+    hasAcceptedCookies() {
+      return this.getConsent() === "accepted";
     }
   }
-  handleAccept() {
-    this.setConsent("accepted");
-    this.hideBanner();
-    this.enableAnalytics();
-  }
-  handleDecline() {
-    this.setConsent("declined");
-    this.hideBanner();
-    this.disableAnalytics();
-  }
-  handleClose() {
-    this.setConsent("dismissed");
-    this.hideBanner();
-  }
-  hasConsent() {
-    return localStorage.getItem(this.storageKey) !== null;
-  }
-  setConsent(value) {
-    localStorage.setItem(this.storageKey, value);
-    localStorage.setItem(this.storageKey + "_date", new Date().toISOString());
-  }
-  getConsent() {
-    return localStorage.getItem(this.storageKey);
-  }
-  enableAnalytics() {
-  }
-  disableAnalytics() {
-  }
-  resetConsent() {
-    localStorage.removeItem(this.storageKey);
-    localStorage.removeItem(this.storageKey + "_date");
-  }
-  hasAcceptedCookies() {
-    return this.getConsent() === "accepted";
-  }
-}
-document.addEventListener("DOMContentLoaded", function () {
-  window.kidoraCookieAlert = new KidoraCookieAlert();
+  document.addEventListener("DOMContentLoaded", function () {
+    window.kidoraCookieAlert = new KidoraCookieAlert();
 
-  window.resetCookieConsent = () => window.kidoraCookieAlert.resetConsent();
-  window.hasAcceptedCookies = () =>
-    window.kidoraCookieAlert.hasAcceptedCookies();
-});
+    window.resetCookieConsent = () => window.kidoraCookieAlert.resetConsent();
+    window.hasAcceptedCookies = () =>
+      window.kidoraCookieAlert.hasAcceptedCookies();
+  });
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = KidoraCookieAlert;
-}
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = KidoraCookieAlert;
+  }
+})();
 /* ================================  End Cookie Alert ================================  */
 
 

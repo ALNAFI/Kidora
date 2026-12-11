@@ -545,41 +545,44 @@ document.addEventListener("DOMContentLoaded", function () {
 // End Desktop Dropdown Smooth Animations
 
 // Start Search Overlay Toggle
-const searchBtns = document.querySelectorAll('.btn-icon[aria-label="Search"]'); // only real search buttons
-const searchOverlay = document.getElementById("searchOverlay");
-const closeBtn = searchOverlay
-  ? searchOverlay.querySelector(".btn-close-overlay")
-  : null;
-const searchInput = searchOverlay
-  ? searchOverlay.querySelector(".search-input")
-  : null;
-const navCollapseEl = document.getElementById("primaryNav");
+// Scoped in an IIFE so nothing leaks into the global scope.
+(function () {
+  const searchBtns = document.querySelectorAll('.btn-icon[aria-label="Search"]'); // only real search buttons
+  const searchOverlay = document.getElementById("searchOverlay");
+  const closeBtn = searchOverlay
+    ? searchOverlay.querySelector(".btn-close-overlay")
+    : null;
+  const searchInput = searchOverlay
+    ? searchOverlay.querySelector(".search-input")
+    : null;
+  const navCollapseEl = document.getElementById("primaryNav");
 
-if (searchBtns && searchOverlay) {
-  searchBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      searchOverlay.classList.add("active");
-      setTimeout(() => searchInput && searchInput.focus(), 300); // focus after fade-in
+  if (searchBtns && searchOverlay) {
+    searchBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        searchOverlay.classList.add("active");
+        setTimeout(() => searchInput && searchInput.focus(), 300); // focus after fade-in
 
-      // If mobile menu is open, close it
-      if (navCollapseEl && navCollapseEl.classList.contains("show")) {
-        const collapse = bootstrap.Collapse.getOrCreateInstance(navCollapseEl);
-        collapse.hide();
-      }
+        // If mobile menu is open, close it
+        if (navCollapseEl && navCollapseEl.classList.contains("show")) {
+          const collapse = bootstrap.Collapse.getOrCreateInstance(navCollapseEl);
+          collapse.hide();
+        }
+      });
     });
-  });
-}
-
-if (closeBtn) {
-  closeBtn.addEventListener("click", () => {
-    searchOverlay.classList.remove("active");
-  });
-}
-
-// Close on ESC key
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    searchOverlay.classList.remove("active");
   }
-});
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      searchOverlay.classList.remove("active");
+    });
+  }
+
+  // Close on ESC key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      searchOverlay.classList.remove("active");
+    }
+  });
+})();
 // End Search Overlay Toggle
