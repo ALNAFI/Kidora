@@ -108,6 +108,12 @@ html.lenis {
   top: -25px;
   height: calc(100% + 25px);
 }
+/* Phones only see the middle of the hero: a centre-cropped copy (same height, 56 KB instead of 135 KB) */
+@media (max-width: 767.98px) {
+  .hero-bg {
+    background-image: url("../img/hero-sm.webp");
+  }
+}
 .hero-bg::after {
   content: "";
   position: absolute;

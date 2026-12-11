@@ -46,6 +46,10 @@
     <!-- Title -->
     <title>Program Grid - Kidora</title>
 
+    <!-- Preload the hero background (the LCP image): phones get the centre-cropped copy -->
+    <link rel="preload" as="image" href="assets/img/hero-sm.webp" media="(max-width: 767.98px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 768px)" fetchpriority="high">
+
     <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="assets/css/packages/bootstrap.min.css" >
 

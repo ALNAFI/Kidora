@@ -883,6 +883,12 @@ html {
   background: #ffffff url("../img/aboutUs/abs1overlay.png") center/cover
     no-repeat;
 }
+/* Phones only see the middle of this background: a centre-cropped copy (4 KB instead of 311 KB) */
+@media (max-width: 767.98px) {
+  .kindergartenS2-section {
+    background-image: url("../img/aboutUs/abs1overlay-sm.webp");
+  }
+}
 
 .kindergartenS2-section::before {
   content: "";
