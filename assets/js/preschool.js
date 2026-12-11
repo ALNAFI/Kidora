@@ -179,30 +179,11 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 /* =======================================  End Pre School S4 3004======================================= */
 /* =======================================  Start Pre School S5 3005======================================= */
-function initScrollReveal(
-  selector,
-  animationClass = "visible",
-  threshold = 0.2
-) {
-  const elements = document.querySelectorAll(selector);
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add(animationClass);
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold }
-  );
-  elements.forEach((el) => observer.observe(el));
-}
 
 // Initialize on load
 document.addEventListener("DOMContentLoaded", () => {
-  initScrollReveal(".preschoolS5-card");
-  initScrollReveal(".preschoolS5-main-img");
+  Kidora.scrollReveal(".preschoolS5-card"); // shared helper in active.js
+  Kidora.scrollReveal(".preschoolS5-main-img");
 });
 /* =======================================  End Pre School S5 3005======================================= */
 /* =======================================  Start Pre School S6 3006======================================= */

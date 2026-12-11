@@ -1,3 +1,8 @@
+// Kidora shared scripts (loaded on every page, before the page-specific scripts).
+// Shared helpers live on one global namespace, window.Kidora, so page scripts can reuse them
+// without adding more globals: Kidora.scrollReveal(), Kidora.revealCounter().
+window.Kidora = window.Kidora || {};
+
 /* ================================ Start Parallax effect for hero background ================================ */
 function initParallax() {
   const heroBg = document.querySelector(".hero-bg");
@@ -661,12 +666,15 @@ if (typeof module !== "undefined" && module.exports) {
 /* ================================  End AboutusS2 5002 ================================  */
 
 /* ================================  Start AboutusS3 5003 ================================  */
-function initScrollReveal(
+// Shared: add a class (default "visible") to every element matching `selector`
+// the first time it scrolls into view. Used by About Us S3 and Pre School S5.
+Kidora.scrollReveal = function (
   selector,
   animationClass = "visible",
   threshold = 0.2
 ) {
   const elements = document.querySelectorAll(selector);
+  if (!elements.length) return; // section not on this page
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -679,11 +687,11 @@ function initScrollReveal(
     { threshold }
   );
   elements.forEach((el) => observer.observe(el));
-}
+};
 
 document.addEventListener("DOMContentLoaded", () => {
-  initScrollReveal(".aboutusS3-card");
-  initScrollReveal(".aboutusS3-main-img");
+  Kidora.scrollReveal(".aboutusS3-card");
+  Kidora.scrollReveal(".aboutusS3-main-img");
 });
 /* ================================  End AboutusS3 5003 ================================  */
 
@@ -694,7 +702,6 @@ document.addEventListener("DOMContentLoaded", () => {
 //     .js-aboutusS4-reveal            the section wrapper (first match only)
 //     .aboutusS4-num[data-target]     numbers to count up to data-target (a "+" in the text is kept)
 //   and adds the class "aboutusS4-visible" to the wrapper when it scrolls into view.
-window.Kidora = window.Kidora || {};
 (function (Kidora) {
   function animateNumbers(scope, prefix) {
     scope.querySelectorAll("." + prefix + "-num[data-target]").forEach((n) => {
