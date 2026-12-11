@@ -54,11 +54,9 @@ body {
 
 /* ================================Start Images ================================ */
 /* Every <img> carries its real width/height attributes so the browser can reserve
-   space before it loads (no layout shift). These two lines keep the CSS in charge of
-   the displayed size: a class that sets only width or only height still scales the
-   image proportionally, as before. */
+   space before it loads (no layout shift). height:auto keeps the proportions when a
+   class (e.g. width:100%) makes the image narrower or wider than its file size. */
 img {
-  width: auto;
   height: auto;
 }
 /* ================================End Images ================================ */
