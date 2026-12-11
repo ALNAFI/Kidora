@@ -701,6 +701,17 @@
   font-size: 0.8em; /* the decorative asterisk */
 }
 
+/* Small screens: the pill would scale down to unreadable text, so it keeps a
+   readable 14px and grows to fit the words instead. */
+@media (max-width: 991.98px) {
+  .kindergartenS1-badge {
+    width: max-content;
+    height: auto;
+    padding: 0.35em 0.9em;
+    font-size: 14px;
+  }
+}
+
 .kindergartenS1-title {
   margin: 1.094cqw 0 0; /* first line starts at 283px */
   color: #0c1f4d;
