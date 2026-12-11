@@ -278,7 +278,8 @@ document.addEventListener("DOMContentLoaded", () => {
   new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(section);
 
   function next() {
-    if (document.hidden || !inView) return; // paused: tab hidden or slider off-screen
+    // no auto-advance for reduced motion; paused while the tab is hidden or the slider is off-screen
+    if (reduce || document.hidden || !inView) return;
     index = (index + 1) % slides.length;
     show(index);
   }
