@@ -477,13 +477,14 @@
           <h2 class="mb-4 fw-bold">
             How can I help you, <span class="text-coral">Today?</span>
           </h2>
-          <form class="w-100" style="max-width: 600px">
+          <form class="w-100" style="max-width: 600px" role="search">
+            <label for="searchInput" class="visually-hidden">Search the site</label>
             <input
               id="searchInput"
               type="text"
               class="search-input"
               placeholder="Search..."
-              aria-label="Search input"
+              name="q"
             >
           </form>
         </div>
@@ -607,6 +608,7 @@
                       placeholder="Your name"
                       name="name"
                       id="contact-name"
+                      required
                       autocomplete="name"
                     >
                   </div>
@@ -617,6 +619,7 @@
                       class="form-control contact-input"
                       placeholder="Email address"
                       id="contact-email"
+                      required
                       name="email"
                       autocomplete="email"
                     >
@@ -639,6 +642,7 @@
                       placeholder="Type your message"
                       name="message"
                       id="contact-message"
+                      required
                     ></textarea>
                   </div>
                   <div class="col-12">
@@ -709,15 +713,16 @@
                 >
                 <form
                   class="footx-subscribe"
-                  role="search"
-                  aria-label="newsletter"
+                  aria-label="Newsletter signup"
                 >
+                  <label for="footx-email" class="visually-hidden">Email address</label>
                   <input
                     type="email"
+                    id="footx-email"
+                    name="email"
+                    required
                     class="footx-input"
                     placeholder="Enter Your mail"
-                    aria-label="Email address"
-                    name="email"
                     autocomplete="email"
                   >
                   <button class="footx-btn" type="submit">

@@ -517,13 +517,14 @@
           <h2 class="mb-4 fw-bold">
             How can I help you, <span class="text-coral">Today?</span>
           </h2>
-          <form class="w-100" style="max-width: 600px">
+          <form class="w-100" style="max-width: 600px" role="search">
+            <label for="searchInput" class="visually-hidden">Search the site</label>
             <input
               id="searchInput"
               type="text"
               class="search-input"
               placeholder="Search..."
-              aria-label="Search input"
+              name="q"
             >
           </form>
         </div>
@@ -1211,51 +1212,56 @@
                   class="privatenannyS7-form"
                   action="#"
                   method="post"
-                  novalidate
                 >
                   <div class="privatenannyS7-fields">
                     <div class="privatenannyS7-fieldRow">
+                      <label for="pn-child-name" class="visually-hidden">Child's name</label>
                       <input
                         type="text"
                         name="childName"
                         placeholder="Child's Name"
                         class="form-control privatenannyS7-input"
-                        aria-label="Child's Name"
+                        id="pn-child-name"
+                        required
                       >
+                      <label for="pn-dob" class="visually-hidden">Date of birth</label>
                       <input
                         type="text"
                         name="dob"
                         placeholder="mm/dd/yyyy"
                         class="form-control privatenannyS7-input"
-                        aria-label="Date of Birth"
+                        id="pn-dob"
                       >
                     </div>
                     <div class="privatenannyS7-fieldRow">
+                      <label for="pn-email" class="visually-hidden">Parent email</label>
                       <input
                         type="email"
                         name="email"
                         placeholder="Your Email"
                         class="form-control privatenannyS7-input"
-                        aria-label="Parent Email"
                         autocomplete="email"
+                        id="pn-email"
+                        required
                       >
+                      <label for="pn-grade" class="visually-hidden">Grade level</label>
                       <input
                         type="text"
                         name="grade"
                         placeholder="Grade Level"
                         class="form-control privatenannyS7-input"
-                        aria-label="Grade Level"
-                        autocomplete="on"
+                        id="pn-grade"
                       >
                     </div>
                     <div class="privatenannyS7-fieldRow">
+                      <label for="pn-address" class="visually-hidden">Parent's address</label>
                       <textarea
                         name="address"
                         placeholder="Parent's Address"
                         class="form-control privatenannyS7-textarea"
                         rows="4"
-                        aria-label="Parent's Address"
-                        autocomplete="on"
+                        autocomplete="street-address"
+                        id="pn-address"
                       ></textarea>
                     </div>
                     <div class="privatenannyS7-fieldRow">
@@ -1927,15 +1933,16 @@
                 >
                 <form
                   class="footx-subscribe"
-                  role="search"
-                  aria-label="newsletter"
+                  aria-label="Newsletter signup"
                 >
+                  <label for="footx-email" class="visually-hidden">Email address</label>
                   <input
                     type="email"
+                    id="footx-email"
+                    name="email"
+                    required
                     class="footx-input"
                     placeholder="Enter Your mail"
-                    aria-label="Email address"
-                    id="email"
                     autocomplete="email"
                   >
                   <button class="footx-btn" type="submit">
