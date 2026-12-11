@@ -2193,6 +2193,15 @@ html.lenis {
   transition: transform 0.25s ease;
 }
 
+/* Phones: the 100px side padding left no room for the label, so it wrapped to 3 lines */
+@media (max-width: 575.98px) {
+  .faqx-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 24px;
+  }
+}
+
 .faqx-btn::before {
   content: "";
   position: absolute;
