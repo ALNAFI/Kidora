@@ -4210,11 +4210,6 @@ html.lenis {
   margin-left: 56px;
 }
 
-@media (max-width: 576px) {
-  .blogdetails-comment--shift {
-    margin-left: 56;
-  }
-}
 .blogdetails-comment--shift {
   position: relative;
 }
@@ -5172,7 +5167,6 @@ eventdetails-btn-primary:hover::before {
 
 .programdetails-grid img {
   width: 100%;
-  height: 100;
   object-fit: cover;
   border-radius: 12px;
 }
