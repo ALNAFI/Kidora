@@ -298,6 +298,10 @@ class KidoraCookieAlert {
       this.addEventListeners();
     }
 
+    // Respect a saved choice (accepted / declined / dismissed) on every page, home pages included.
+    if (this.hasConsent()) return;
+
+    // Home pages: wait for the preloader to finish before showing the banner.
     if (isForceShow) {
       if (!this.banner) this.createBanner();
 
@@ -335,7 +339,6 @@ class KidoraCookieAlert {
       }
       return;
     }
-    if (this.hasConsent()) return;
     if (!this.banner) this.createBanner();
     this.showBanner();
   }
