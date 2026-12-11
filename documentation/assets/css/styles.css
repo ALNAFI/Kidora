@@ -58,6 +58,7 @@ body {
   height: 100%;
   z-index: -1;
   overflow: hidden;
+  background: var(--doc-color-bg); /* page colour stays put while the layers move */
 }
 
 .parallax-layer {
@@ -634,4 +635,34 @@ p {
   .reveal {
     transition: none;
   }
+}
+
+/* (doc lenis css) same base rules as the template (assets/css/style.css, "Start Lenis") */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* (doc note css) highlighted tip / important box */
+.doc-note {
+  background: var(--doc-color-elev);
+  border-left: 4px solid var(--doc-color-primary);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+/* (doc links css) readable link colours in both themes */
+.doc-content a:not(.doc-btn) {
+  color: #b39dff;
+}
+[data-theme="light"] .doc-content a:not(.doc-btn) {
+  color: #5b34e0;
 }

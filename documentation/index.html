@@ -17,15 +17,8 @@
     <link rel="stylesheet" href="assets/css/styles.css" >
   </head>
   <body>
-    <!-- Parallax Background -->
-    <div class="parallax-container">
-      <div class="parallax-layer parallax-layer-1"></div>
-      <div class="parallax-layer parallax-layer-2"></div>
-      <div class="parallax-layer parallax-layer-3"></div>
-      <div class="parallax-layer parallax-layer-4"></div>
-      <div class="parallax-particles"></div>
-    </div>
-    
+    <!-- The parallax background is created by assets/js/app.js -->
+
     <!-- (doc layout html) -->
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="doc-header">
@@ -56,343 +49,618 @@
         <!-- (doc toc html) -->
         <ol>
           <li><a href="#doc1">1. Introduction</a></li>
-          <li><a href="#doc2">2. Installation & Setup</a></li>
-          <li><a href="#doc3">3. HTML Structure</a></li>
-          <li><a href="#doc4">4. CSS & Customization</a></li>
-          <li><a href="#doc5">5. JavaScript Features</a></li>
-          <li><a href="#doc6">6. Images & Icons</a></li>
-          <li><a href="#doc7">7. SEO & Accessibility</a></li>
-          <li><a href="#doc8">8. Performance Tips</a></li>
-          <li><a href="#doc9">9. Browser Support</a></li>
-          <li><a href="#doc10">10. Credits</a></li>
-          <li><a href="#doc11">11. Change Log</a></li>
-          <li><a href="#doc12">12. Troubleshooting</a></li>
-          <li><a href="#doc13">13. Support / Contact</a></li>
+          <li><a href="#doc2">2. Getting Started</a></li>
+          <li><a href="#doc3">3. File Structure</a></li>
+          <li><a href="#doc4">4. Editing Content</a></li>
+          <li><a href="#doc5">5. Colours, Fonts &amp; Logo</a></li>
+          <li><a href="#doc6">6. Forms</a></li>
+          <li><a href="#doc7">7. Blog Search</a></li>
+          <li><a href="#doc8">8. Google Map</a></li>
+          <li><a href="#doc9">9. SEO: canonical &amp; social URLs</a></li>
+          <li><a href="#doc10">10. JavaScript Features</a></li>
+          <li><a href="#doc11">11. Images</a></li>
+          <li><a href="#doc12">12. Accessibility &amp; Performance</a></li>
+          <li><a href="#doc13">13. Browser Support</a></li>
+          <li><a href="#doc14">14. Sources &amp; Credits</a></li>
+          <li><a href="#doc15">15. Change Log</a></li>
+          <li><a href="#doc16">16. Troubleshooting</a></li>
+          <li><a href="#doc17">17. Support</a></li>
         </ol>
       </nav>
 
       <main id="content" class="doc-content" tabindex="-1">
         <!-- (doc hero html) -->
         <section class="doc-hero reveal" aria-label="Overview">
-          <h1>Kidora – Preschool & Kindergarten HTML Template</h1>
+          <h1>Kidora – Preschool &amp; Kindergarten HTML Template</h1>
           <p>
-            Modern, responsive, and accessible template built with Bootstrap 5
-            and vanilla JavaScript.
+            A responsive, accessible template for preschools, kindergartens,
+            daycares and nanny services. Built with Bootstrap 5 and plain
+            (vanilla) JavaScript: no build tools, no frameworks, no server code.
           </p>
           <div class="doc-cta">
-            <a class="doc-btn primary" href="#doc1">Get Started</a>
-            <a class="doc-btn outline" href="#doc10">Credits</a>
+            <a class="doc-btn primary" href="#doc2">Get Started</a>
+            <a class="doc-btn outline" href="#doc14">Credits</a>
           </div>
         </section>
 
         <!-- ===== doc1 ===== -->
         <section id="doc1" class="doc1 reveal" aria-labelledby="doc1-title">
-          <!-- (doc1 html) -->
           <h2 id="doc1-title">1. Introduction</h2>
           <p>
-            <strong>Kidora</strong> is a modern, responsive Preschool &
-            Kindergarten HTML Template designed for educational institutions
-            such as preschools, daycares, and child learning centers. Built with
-            <strong>Bootstrap 5</strong>, semantic HTML5, and
-            <strong>vanilla JavaScript</strong>.
+            <strong>Kidora</strong> contains <strong>20 HTML pages</strong>,
+            including four different home page designs. Everything runs in the
+            browser, so the template works on any web host, including static
+            hosts such as GitHub Pages or Netlify.
           </p>
           <ul class="doc-list">
             <li>Version: <code>1.0.0</code></li>
             <li>Author: <code>nano_theme</code></li>
-            <li>Created: <code>October 2025</code></li>
             <li>
-              Compatibility: <code>Bootstrap 5.x</code>, <code>HTML5</code>,
-              <code>CSS3</code>, <code>JavaScript (ES6)</code>
+              Built with: <code>HTML5</code>, <code>CSS3</code>,
+              <code>JavaScript (ES2018+)</code>, <code>Bootstrap 5.3.3</code>,
+              <code>Bootstrap Icons 1.11.3</code>, <code>Lenis 1.1.13</code>
             </li>
+            <li>All libraries and fonts are included locally (no CDN needed).</li>
           </ul>
+          <p class="doc-note">
+            <strong>Note:</strong> Preview images are for demo purposes only and
+            are not included in the download package. The package contains
+            neutral placeholder images of the same size and file name, so you
+            can simply replace them with your own photos.
+          </p>
         </section>
 
         <!-- ===== doc2 ===== -->
         <section id="doc2" class="doc2 reveal" aria-labelledby="doc2-title">
-          <!-- (doc2 html) -->
-          <h2 id="doc2-title">2. Installation & Setup</h2>
-          <p>Quick setup guide for getting started with Kidora:</p>
-
-          <h3>Step 1: Extract Files</h3>
-          <ul class="doc-list">
-            <li>Download and extract the Kidora template files</li>
+          <h2 id="doc2-title">2. Getting Started</h2>
+          <ol class="doc-list">
+            <li>Unzip the download. The <code>Kidora/</code> folder is the website.</li>
             <li>
-              Upload all files to your web server or local development
-              environment
+              Open <code>Kidora/index.html</code> in your browser, or better,
+              serve the folder with a small local server so every feature
+              behaves as it will online:
+              <pre class="doc-code"><code># Python 3 (run inside the Kidora folder)
+python -m http.server 8000
+# then open http://localhost:8000</code></pre>
             </li>
-            <li>Ensure proper file permissions are set</li>
-          </ul>
-
-          <h3>Step 2: File Structure</h3>
-          <pre class="doc-code"><code>Kidora/
-├─ assets/
-│  ├─ css/        → All style files (style.css, page-specific CSS)
-│  ├─ js/         → All JS scripts (active.js, page-specific scripts)
-│  ├─ img/        → Images and placeholder assets
-│  └─ fonts/      → Custom fonts (if any)
-└─ *.html         → Individual pages (About, Blog, Contact, etc.)</code></pre>
-
-          <h3>Step 3: Basic Setup</h3>
-          <ul class="doc-list">
-            <li>Open any HTML file in your browser to view the template</li>
+            <li>Edit the pages and assets (see the sections below).</li>
             <li>
-              All pages are ready to use with no additional setup required
+              Upload the contents of the <code>Kidora/</code> folder to your
+              web host.
             </li>
-            <li>Bootstrap 5 and other dependencies are loaded locally</li>
-            <li>No server-side requirements or database needed</li>
-          </ul>
-
-          <h3>Step 4: Customization</h3>
-          <ul class="doc-list">
-            <li>Edit HTML files to modify content and structure</li>
-            <li>Customize CSS files in assets/css/ directory</li>
             <li>
-              Modify JavaScript files in assets/js/ for functionality changes
+              Before going live: set your domain in the
+              <a href="#doc9">SEO</a> tags, connect the <a href="#doc6">forms</a>
+              and change the <a href="#doc8">map</a>.
             </li>
-            <li>Replace images in assets/img/ with your own content</li>
-            <li>Update contact information and social media links</li>
-          </ul>
+          </ol>
+          <p class="doc-note">
+            <strong>Tip:</strong> file and folder names are case-sensitive on
+            most web hosts (for example <code>playLearn/</code> is not the same
+            as <code>playlearn/</code>). Keep the names exactly as they are.
+          </p>
         </section>
 
         <!-- ===== doc3 ===== -->
         <section id="doc3" class="doc3 reveal" aria-labelledby="doc3-title">
-          <!-- (doc3 html) -->
-          <h2 id="doc3-title">3. HTML Structure</h2>
-          <p>Each page uses semantic HTML5 and a consistent structure:</p>
-          <pre class="doc-code"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
-    &lt;!-- Meta tags, SEO, Social sharing --&gt;
-    &lt;!-- Bootstrap CSS and Icons --&gt;
-    &lt;!-- Custom CSS files --&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;!-- Preloader --&gt;
-    &lt;div id="preloader"&gt;...&lt;/div&gt;
-    
-    &lt;!-- Header/Navigation --&gt;
-    &lt;header&gt;...&lt;/header&gt;
-    
-    &lt;!-- Main Content Sections --&gt;
-    &lt;main&gt;...&lt;/main&gt;
-    
-    &lt;!-- Footer --&gt;
-    &lt;footer&gt;...&lt;/footer&gt;
-    
-    &lt;!-- JavaScript Files --&gt;
-    &lt;script src="assets/js/active.js" defer&gt;&lt;/script&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+          <h2 id="doc3-title">3. File Structure</h2>
+          <pre class="doc-code"><code>Kidora/
+├─ index.html            Home 1 – Kindergarten
+├─ play-learn.html       Home 2 – Play &amp; Learn
+├─ pre-school.html       Home 3 – Pre School
+├─ private-nanny.html    Home 4 – Private Nanny
+├─ aboutus.html          About Us
+├─ program-grid.html     Programs (grid)
+├─ program-details.html  Program details
+├─ event-grid.html       Events (grid)
+├─ event-details.html    Event details + registration form
+├─ our-teacher.html      Teachers (grid)
+├─ teacher-details.html  Teacher profile
+├─ our-blog.html         Blog (grid) + search results
+├─ blog-list.html        Blog (list with sidebar)
+├─ blog-details.html     Blog post + comment form
+├─ pricing.html          Pricing plans
+├─ faqs.html             FAQs + question form
+├─ contact.html          Contact form + map
+├─ terms.html            Terms of Service
+├─ privacy.html          Privacy Policy
+├─ 404.html              Error page
+└─ assets/
+   ├─ css/
+   │  ├─ style.css          Shared styles + inner pages (fonts, forms, search…)
+   │  ├─ navbar.css         Header / menu
+   │  ├─ footer.css         Footer
+   │  ├─ kindergarten.css   Home 1 (index.html)
+   │  ├─ playlearn.css      Home 2
+   │  ├─ preschool.css      Home 3
+   │  ├─ privateNanny.css   Home 4
+   │  └─ packages/          Bootstrap + Bootstrap Icons (do not edit)
+   ├─ js/
+   │  ├─ active.js          Shared: Lenis, preloader, cookie notice,
+   │  │                     forms, blog search, reveal animations…
+   │  ├─ navbar.js          Header menu, mobile menu, search overlay
+   │  ├─ footer.js          Footer effects
+   │  ├─ kindergarten.js    Home 1   ├─ playlearn.js     Home 2
+   │  ├─ preschool.js       Home 3   └─ privateNanny.js  Home 4
+   │  └─ packages/          Bootstrap bundle + Lenis (do not edit)
+   ├─ fonts/                Inter, Baloo 2, Bootstrap Icons (+ licences)
+   └─ img/                  Images, one folder per page/section</code></pre>
           <p>
-            Each page includes preloader, header navigation, main content
-            sections, footer, and page-specific JavaScript functionality.
+            Every page loads Bootstrap, <code>style.css</code>,
+            <code>navbar.css</code>, <code>footer.css</code> and the scripts
+            <code>active.js</code>, <code>navbar.js</code>,
+            <code>footer.js</code>. The four home pages also load their own CSS
+            and JS file.
+          </p>
+          <p>
+            Code is grouped in commented, numbered blocks so you can find a
+            section quickly, for example
+            <code>/* ===== Start FAQs 1300 ===== */</code> in CSS and
+            <code>&lt;!-- Start kindergarten S5 3005 --&gt;</code> in HTML.
           </p>
         </section>
 
         <!-- ===== doc4 ===== -->
         <section id="doc4" class="doc4 reveal" aria-labelledby="doc4-title">
-          <!-- (doc4 html) -->
-          <h2 id="doc4-title">4. CSS &amp; Customization</h2>
+          <h2 id="doc4-title">4. Editing Content</h2>
+          <h3>Text and links</h3>
           <p>
-            Edit global and page-specific styles. Use CSS variables under
-            <code>:root</code> to change theme colors:
+            All text is plain HTML: open a page in any code editor (VS Code,
+            Sublime Text…) and change the words between the tags. Buttons and
+            menu items are normal <code>&lt;a href="…"&gt;</code> links.
           </p>
-          <pre class="doc-code"><code>:root {
-  --doc-color-primary: #7c4dff;
-  --doc-color-secondary: #00bcd4;
-  --doc-color-bg: #0b1020;
-  --doc-color-card: #0f1630;
-  --doc-color-text: #e8edff;
-}</code></pre>
+          <h3>Header, footer and &lt;head&gt;</h3>
           <p>
-            Responsive breakpoints follow Bootstrap 5 conventions (xs → xxl).
+            The header (menu), footer and <code>&lt;head&gt;</code> are repeated
+            in every page. When you change one of them (for example a phone
+            number, a menu item or a social link), use your editor's
+            <em>Find in files / Replace in files</em> to update all 20 pages at
+            once.
+          </p>
+          <h3>Home page headline (index.html)</h3>
+          <p>
+            The headline on the first home page is real text placed over the
+            white circle of the hero image. Change the words in
+            <code>index.html</code> (<code>.kindergartenS1-content</code>).
+            Its position and size are set in <code>kindergarten.css</code>; keep
+            the text short so it stays inside the circle.
+          </p>
+          <h3>Social links</h3>
+          <p>
+            Social icons use <code>href="#"</code> as a placeholder. Replace
+            <code>#</code> with your profile URLs; keep the
+            <code>aria-label</code> (for example <code>aria-label="Facebook"</code>)
+            so screen readers can name the link.
+          </p>
+          <h3>Terms and Privacy pages</h3>
+          <p>
+            <code>terms.html</code> and <code>privacy.html</code> contain sample
+            text only. Replace it with legal text that fits your school and
+            country.
           </p>
         </section>
 
         <!-- ===== doc5 ===== -->
         <section id="doc5" class="doc5 reveal" aria-labelledby="doc5-title">
-          <!-- (doc5 html) -->
-          <h2 id="doc5-title">5. JavaScript Features</h2>
-          <ul class="doc-list">
-            <li>Scroll animations (IntersectionObserver)</li>
-            <li>Smooth scrolling, active TOC highlighting</li>
-            <li>Sticky/Collapsible sidebar for mobile</li>
-            <li>Counter example &amp; event listener best-practices</li>
-          </ul>
-          <pre class="doc-code"><code>// Counter example
-let k = 0; const end = 100;
-const tick = () => { if (k &lt; end) { k++; requestAnimationFrame(tick); } };
-requestAnimationFrame(tick);</code></pre>
+          <h2 id="doc5-title">5. Colours, Fonts &amp; Logo</h2>
+          <h3>Colours</h3>
+          <p>
+            The brand colours are written as hex values in the CSS files in
+            <code>assets/css/</code> (not in <code>packages/</code>). To change
+            a colour everywhere, use <em>Replace in files</em> on that folder.
+            The main ones are:
+          </p>
+          <table class="doc-table">
+            <thead>
+              <tr><th>Colour</th><th>Used for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>#f47b6a</code>, <code>#ff6b5b</code>, <code>#ff7162</code>, <code>#ff746d</code></td><td>Coral accent: buttons, highlights, icons</td></tr>
+              <tr><td><code>#0c1f4d</code>, <code>#0e2248</code>, <code>#0c2340</code></td><td>Navy: headings, header and footer backgrounds</td></tr>
+              <tr><td><code>#fff5f4</code>, <code>#fff7f4</code></td><td>Light pink section backgrounds</td></tr>
+              <tr><td><code>#6b7a90</code>, <code>#6f7a8a</code></td><td>Muted body text</td></tr>
+            </tbody>
+          </table>
+          <h3>Fonts</h3>
+          <p>
+            Two fonts are included in <code>assets/fonts/</code> and loaded with
+            <code>@font-face</code> at the top of <code>style.css</code>:
+            <strong>Inter</strong> (all text) and <strong>Baloo 2</strong> (the
+            home page hero headline). To use another font:
+          </p>
+          <ol class="doc-list">
+            <li>Put its <code>.woff2</code> files in <code>assets/fonts/</code>.</li>
+            <li>
+              Add an <code>@font-face</code> block in <code>style.css</code>
+              (copy the Inter block and change the name and file).
+            </li>
+            <li>
+              Replace <code>"Inter"</code> with your font's name in the CSS
+              files (<em>Replace in files</em>).
+            </li>
+          </ol>
+          <pre class="doc-code"><code>@font-face {
+  font-family: "MyFont";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/myfont.woff2") format("woff2");
+}
+body {
+  font-family: "MyFont", sans-serif;
+}</code></pre>
+          <h3>Logo and favicon</h3>
+          <table class="doc-table">
+            <thead>
+              <tr><th>File</th><th>Where it appears</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>assets/img/Logo.png</code></td><td>Header and footer of most pages</td></tr>
+              <tr><td><code>assets/img/privateNanny/pnnlogo.png</code></td><td>Header on the Private Nanny style headers</td></tr>
+              <tr><td><code>assets/img/playLearn/plnlogo.png</code>, <code>plflogo.png</code></td><td>Header and footer of play-learn.html</td></tr>
+              <tr><td><code>assets/img/preSchool/psflogo.png</code></td><td>Footer of pre-school.html</td></tr>
+              <tr><td><code>assets/img/favicon.ico</code></td><td>Browser tab icon (all pages)</td></tr>
+            </tbody>
+          </table>
+          <p>
+            The easiest way is to save your logo with the same file name and
+            similar proportions. If the size is different, also update the
+            <code>width</code> and <code>height</code> attributes of the
+            <code>&lt;img&gt;</code> tags that show it.
+          </p>
         </section>
 
         <!-- ===== doc6 ===== -->
         <section id="doc6" class="doc6 reveal" aria-labelledby="doc6-title">
-          <!-- (doc6 html) -->
-          <h2 id="doc6-title">6. Images &amp; Icons</h2>
-          <ul class="doc-grid">
-            <li class="doc-card">
-              Place all images under <code>assets/img/</code>
-            </li>
-            <li class="doc-card">
-              Use <strong>compressed</strong> JPG/PNG (≤ 500 KB)
-            </li>
-            <li class="doc-card">
-              Favicon: <code>assets/img/favicon.ico</code>
-            </li>
-            <li class="doc-card">
-              Social share: <code>assets/img/cover.jpg</code>
-            </li>
-            <li class="doc-card">Icons: Bootstrap Icons / Lucide</li>
+          <h2 id="doc6-title">6. Forms</h2>
+          <p>
+            Kidora has these forms: contact, FAQ question, blog comment, event
+            registration, private-nanny admission and the newsletter forms.
+            Each one has the class <code>js-kidora-form</code>, so
+            <code>active.js</code> checks it before sending:
+          </p>
+          <ul class="doc-list">
+            <li>required fields, email format, phone format and number ranges;</li>
+            <li>an error message under each wrong field (read out by screen readers);</li>
+            <li>a success message after a valid submit, taken from the form's <code>data-success</code> attribute.</li>
           </ul>
+          <p class="doc-note">
+            <strong>Important:</strong> the template has no server code, so out
+            of the box a valid form only shows its success message: nothing is
+            sent. The browser console says so with a short note. To receive
+            the messages, connect the form to a form service as shown below.
+          </p>
+
+          <h3>Connect a form with <code>data-endpoint</code></h3>
+          <p>
+            Add <code>data-endpoint="…"</code> to a <code>&lt;form&gt;</code>.
+            The fields are then sent there with <code>fetch()</code> (POST). If
+            the service answers with an error, the visitor sees
+            "Sorry, your message could not be sent…" instead of the success
+            message. Change <code>data-success</code> to change the thank-you
+            text.
+          </p>
+
+          <h3>Example 1: Formspree</h3>
+          <ol class="doc-list">
+            <li>Create a free account at <a href="https://formspree.io" target="_blank" rel="noopener">formspree.io</a> and create a new form.</li>
+            <li>Copy the form endpoint, which looks like <code>https://formspree.io/f/abcdwxyz</code>.</li>
+            <li>Paste it into the form in <code>contact.html</code>:</li>
+          </ol>
+          <pre class="doc-code"><code>&lt;form
+  class="contact-form js-kidora-form"
+  data-endpoint="https://formspree.io/f/abcdwxyz"
+  data-success="Thank you! Your message has been sent."
+&gt;
+  ... (fields stay as they are) ...
+&lt;/form&gt;</code></pre>
+
+          <h3>Example 2: Web3Forms</h3>
+          <ol class="doc-list">
+            <li>Get a free access key at <a href="https://web3forms.com" target="_blank" rel="noopener">web3forms.com</a> (it is sent to your email address).</li>
+            <li>Add the endpoint and a hidden field with your key:</li>
+          </ol>
+          <pre class="doc-code"><code>&lt;form
+  class="contact-form js-kidora-form"
+  data-endpoint="https://api.web3forms.com/submit"
+  data-success="Thank you! Your message has been sent."
+&gt;
+  &lt;input type="hidden" name="access_key" value="YOUR-ACCESS-KEY"&gt;
+  &lt;input type="hidden" name="subject" value="New message from the Kidora website"&gt;
+  ... (fields stay as they are) ...
+&lt;/form&gt;</code></pre>
+          <p>
+            The same works for every form listed above: add the attribute to
+            each form you want to receive. Hidden fields are sent but not
+            validated. Both services offer spam filtering in their dashboard;
+            check their own documentation for limits and extra options.
+          </p>
+
+          <h3>Adding a field</h3>
+          <p>
+            Give every field a <code>name</code> and an <code>id</code>, plus a
+            <code>&lt;label&gt;</code> (it may be visually hidden with
+            <code>class="visually-hidden"</code>). Add <code>required</code>
+            to make it mandatory; use <code>type="email"</code> or
+            <code>type="tel"</code> for format checks. Optional:
+            <code>data-error="Your text"</code> replaces the default "This field
+            is required." message.
+          </p>
         </section>
 
         <!-- ===== doc7 ===== -->
         <section id="doc7" class="doc7 reveal" aria-labelledby="doc7-title">
-          <!-- (doc7 html) -->
-          <h2 id="doc7-title">7. SEO &amp; Accessibility</h2>
+          <h2 id="doc7-title">7. Blog Search</h2>
           <p>
-            All pages should include SEO &amp; social meta + favicon and have
-            descriptive <code>alt</code> on images. Check focus states and color
-            contrast.
+            The search in the header (magnifier icon) and the "Search Here"
+            boxes in the blog and event sidebars all send the visitor to
+            <code>our-blog.html?q=words</code>. That page then shows only the
+            post cards whose text contains <strong>all</strong> the words, a
+            line such as "3 posts found for “picnic”" with a "Show all posts"
+            link, and hides the pagination.
           </p>
-          <pre
-            class="doc-code"
-          ><code>&lt;meta name="description" content="Kidora – A joyful place for kids to learn and grow."&gt;
-&lt;link rel="icon" href="assets/img/favicon.ico"&gt;</code></pre>
+          <ul class="doc-list">
+            <li>It needs no server and works on any host.</li>
+            <li>
+              It searches the cards on <code>our-blog.html</code> (title,
+              excerpt and date). New posts you add there as
+              <code>.bloggrid-card</code> blocks are searched automatically.
+            </li>
+            <li>
+              To use a different search service, change the
+              <code>action="our-blog.html"</code> attribute of the search forms.
+            </li>
+          </ul>
         </section>
 
         <!-- ===== doc8 ===== -->
         <section id="doc8" class="doc8 reveal" aria-labelledby="doc8-title">
-          <!-- (doc8 html) -->
-          <h2 id="doc8-title">8. Performance Tips</h2>
-          <ul class="doc-list">
-            <li>Lazy-load images and set width/height to reduce CLS</li>
-            <li>Minify CSS/JS and remove unused libraries</li>
-            <li>Preconnect to critical origins (e.g., Google Fonts)</li>
-          </ul>
-          <pre
-            class="doc-code"
-          ><code>&lt;img src="assets/img/demo.jpg" width="1200" height="800"
-     loading="lazy" decoding="async" alt="Happy kids in class"&gt;</code></pre>
+          <h2 id="doc8-title">8. Google Map</h2>
+          <p>The map on <code>contact.html</code> is a Google Maps embed. To show your own address:</p>
+          <ol class="doc-list">
+            <li>Open <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a> and search for your address.</li>
+            <li>Click <strong>Share</strong> → <strong>Embed a map</strong> → <strong>Copy HTML</strong>.</li>
+            <li>
+              From the copied code take only the <code>src="…"</code> URL and
+              paste it into the existing <code>&lt;iframe&gt;</code> in
+              <code>contact.html</code>. Keep the other attributes:
+            </li>
+          </ol>
+          <pre class="doc-code"><code>&lt;iframe
+  src="PASTE-YOUR-GOOGLE-MAPS-EMBED-URL-HERE"
+  title="Map showing our location"
+  style="border: 0"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+&gt;&lt;/iframe&gt;</code></pre>
+          <p>
+            <code>loading="lazy"</code> makes the map load only when the
+            visitor scrolls near it, and <code>title</code> names it for
+            screen readers.
+          </p>
         </section>
 
         <!-- ===== doc9 ===== -->
         <section id="doc9" class="doc9 reveal" aria-labelledby="doc9-title">
-          <!-- (doc9 html) -->
-          <h2 id="doc9-title">9. Browser Support</h2>
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>Browser</th>
-                <th>Support</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Chrome / Edge / Firefox / Safari</td>
-                <td>✅ Full</td>
-              </tr>
-              <tr>
-                <td>Android Chrome / iOS Safari</td>
-                <td>✅ Full</td>
-              </tr>
-              <tr>
-                <td>IE 11</td>
-                <td>❌ Not Supported</td>
-              </tr>
-            </tbody>
-          </table>
+          <h2 id="doc9-title">9. SEO: canonical &amp; social URLs</h2>
+          <p>
+            Every page's <code>&lt;head&gt;</code> has a description, a
+            canonical link and Open Graph / Twitter tags for link previews on
+            social media.
+          </p>
+          <h3>Canonical link</h3>
+          <p>
+            It is relative (<code>&lt;link rel="canonical" href="contact.html"&gt;</code>),
+            so it is already correct on any domain. You do not need to change
+            it.
+          </p>
+          <h3>Social URLs: replace <code>https://example.com/</code></h3>
+          <p>
+            Facebook, X and other sites need <strong>absolute</strong> URLs, so
+            these three tags use the placeholder domain
+            <code>https://example.com/</code>. Before going live, replace it
+            with your own domain in all pages with <em>Replace in files</em>
+            (search for <code>https://example.com/</code>):
+          </p>
+          <pre class="doc-code"><code>&lt;meta property="og:url" content="https://example.com/contact.html"&gt;
+&lt;meta property="og:image" content="https://example.com/assets/img/cover.jpg"&gt;
+&lt;meta name="twitter:image" content="https://example.com/assets/img/cover.jpg"&gt;
+
+&lt;!-- becomes, for example: --&gt;
+&lt;meta property="og:url" content="https://www.my-preschool.com/contact.html"&gt;
+&lt;meta property="og:image" content="https://www.my-preschool.com/assets/img/cover.jpg"&gt;
+&lt;meta name="twitter:image" content="https://www.my-preschool.com/assets/img/cover.jpg"&gt;</code></pre>
+          <h3>Share image</h3>
+          <p>
+            The share image is <code>assets/img/cover.jpg</code>. Replace it
+            with your own picture (about 1200 × 630 px works best on social
+            sites) and keep the file name, or change the file name in the
+            <code>og:image</code> and <code>twitter:image</code> tags.
+          </p>
+          <h3>Titles and descriptions</h3>
+          <p>
+            Each page has its own <code>&lt;title&gt;</code>,
+            <code>&lt;meta name="description"&gt;</code>,
+            <code>og:title</code> and <code>og:description</code>. Write them
+            for your school. The <code>404.html</code> page has
+            <code>&lt;meta name="robots" content="noindex"&gt;</code> so search
+            engines do not list it.
+          </p>
         </section>
 
         <!-- ===== doc10 ===== -->
         <section id="doc10" class="doc10 reveal" aria-labelledby="doc10-title">
-          <!-- (doc10 html) -->
-          <h2 id="doc10-title">10. Credits</h2>
-          <ul class="doc-list">
-            <li>
-              Bootstrap 5 –
-              <a href="https://getbootstrap.com" target="_blank" rel="noopener"
-                >getbootstrap.com</a
-              >
-            </li>
-            <li>
-              Google Fonts –
-              <a href="https://fonts.google.com" target="_blank" rel="noopener"
-                >fonts.google.com</a
-              >
-            </li>
-            <li>
-              UIverse –
-              <a href="https://uiverse.io/" target="_blank" rel="noopener"
-                >uiverse.io</a
-              >
-            </li>
-            <li>Icons – Bootstrap Icons, Lucide Icons</li>
-            <li>JS – IntersectionObserver (native), Lenis (optional)</li>
-          </ul>
+          <h2 id="doc10-title">10. JavaScript Features</h2>
+          <p>
+            All scripts are plain JavaScript, wrapped in small blocks that
+            check their section exists before running, so you can delete a
+            section from a page without errors.
+          </p>
+          <table class="doc-table">
+            <thead>
+              <tr><th>Feature</th><th>File</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Smooth scrolling (Lenis)</td><td><code>active.js</code></td><td><code>duration: 1.2</code>; native scrolling on touch devices. Change the value in the "Start Lenis" block.</td></tr>
+              <tr><td>Preloader</td><td><code>active.js</code></td><td>Hidden once the page has loaded. Remove the <code>#preloader</code> element to disable it.</td></tr>
+              <tr><td>Cookie notice</td><td><code>active.js</code></td><td>The choice is saved in <code>localStorage</code> (<code>kidora_cookie_consent</code>) and the notice is not shown again.</td></tr>
+              <tr><td>Forms</td><td><code>active.js</code></td><td>See <a href="#doc6">Forms</a>.</td></tr>
+              <tr><td>Blog search</td><td><code>active.js</code></td><td>See <a href="#doc7">Blog Search</a>.</td></tr>
+              <tr><td>Scroll reveal &amp; number counters</td><td><code>active.js</code> + page files</td><td>Shared helpers <code>Kidora.scrollReveal()</code> and <code>Kidora.revealCounter()</code>.</td></tr>
+              <tr><td>Menus, mobile menu, search overlay</td><td><code>navbar.js</code></td><td><kbd>Esc</kbd> closes the search overlay.</td></tr>
+              <tr><td>Testimonial sliders</td><td>home page files</td><td>Auto-advance pauses when the slider is off-screen or the tab is hidden, and is off for visitors who prefer reduced motion.</td></tr>
+              <tr><td>Video pop-ups</td><td><code>kindergarten.js</code>, <code>playlearn.js</code></td><td>The YouTube video only loads when the play button is clicked. Change the video URL in those files.</td></tr>
+            </tbody>
+          </table>
         </section>
 
         <!-- ===== doc11 ===== -->
         <section id="doc11" class="doc11 reveal" aria-labelledby="doc11-title">
-          <!-- (doc11 html) -->
-          <h2 id="doc11-title">11. Change Log</h2>
-          <pre class="doc-code"><code>v1.0.0 – Initial Release
-- 19 fully responsive pages
-- Bootstrap 5 + Vanilla JS
-- Accessibility & SEO Ready</code></pre>
+          <h2 id="doc11-title">11. Images</h2>
+          <ul class="doc-list">
+            <li>
+              Images are in <code>assets/img/</code>, in one folder per page
+              (for example <code>playLearn/</code>, <code>preSchool/</code>).
+              Formats: PNG, JPG, WebP and SVG.
+            </li>
+            <li>
+              Easiest way to replace an image: save your picture with the same
+              file name and the same width × height. Then nothing else needs to
+              change.
+            </li>
+            <li>
+              If your image has another size, also update the
+              <code>width</code> and <code>height</code> attributes of its
+              <code>&lt;img&gt;</code> tag. They reserve space while the image
+              loads, so the page does not jump.
+            </li>
+            <li>
+              Images below the first screen have
+              <code>loading="lazy" decoding="async"</code>; keep them on new
+              images you add lower on the page.
+            </li>
+            <li>Compress photos before uploading (aim for under 400 KB each).</li>
+            <li>Write a short <code>alt</code> text for photos; use <code>alt=""</code> for purely decorative shapes.</li>
+          </ul>
+          <pre class="doc-code"><code>&lt;img src="assets/img/my-photo.webp" width="841" height="500"
+     loading="lazy" decoding="async" alt="Children painting together"&gt;</code></pre>
+          <p class="doc-note">
+            Preview images are for demo purposes only and are not included in
+            the download package.
+          </p>
         </section>
 
         <!-- ===== doc12 ===== -->
         <section id="doc12" class="doc12 reveal" aria-labelledby="doc12-title">
-          <!-- (doc12 html) -->
-          <h2 id="doc12-title">12. Troubleshooting</h2>
-          <p>Common issues and solutions:</p>
-
-          <h3>Template Not Loading Properly</h3>
+          <h2 id="doc12-title">12. Accessibility &amp; Performance</h2>
           <ul class="doc-list">
-            <li>Check that all files are uploaded correctly</li>
-            <li>Ensure proper file permissions are set</li>
-            <li>Verify that packages are accessible</li>
-            <li>Clear browser cache and reload</li>
-          </ul>
-
-          <h3>Images Not Displaying</h3>
-          <ul class="doc-list">
-            <li>Check image file paths are correct</li>
-            <li>Ensure images are uploaded to assets/img/ directory</li>
-            <li>Verify image file formats are supported</li>
-            <li>Check file permissions on image files</li>
-          </ul>
-
-          <h3>Styling Issues</h3>
-          <ul class="doc-list">
-            <li>Ensure CSS files are loading properly</li>
-            <li>Check for CSS syntax errors</li>
-            <li>Verify Bootstrap CSS is loading from local</li>
-            <li>Clear browser cache</li>
-          </ul>
-
-          <h3>JavaScript Not Working</h3>
-          <ul class="doc-list">
-            <li>Check browser console for JavaScript errors</li>
-            <li>Ensure JavaScript files are loading properly</li>
-            <li>Verify all dependencies are loaded</li>
-            <li>Check for conflicts with other scripts</li>
-          </ul>
-
-          <h3>Mobile Responsiveness</h3>
-          <ul class="doc-list">
-            <li>Ensure viewport meta tag is present</li>
-            <li>Check Bootstrap CSS is loading correctly</li>
-            <li>Verify responsive classes are applied</li>
-            <li>Test on actual devices, not just browser dev tools</li>
+            <li>One <code>&lt;h1&gt;</code> per page and a logical heading order.</li>
+            <li>All form fields have labels; errors are announced to screen readers.</li>
+            <li>Menus, the FAQ accordion, sliders and pop-ups can be used with the keyboard; <kbd>Esc</kbd> closes the search overlay, the side panels, video pop-ups and the gallery lightbox.</li>
+            <li>Animations respect the visitor's "reduce motion" setting where they move content automatically.</li>
+            <li>Fonts are self-hosted with <code>font-display: swap</code>; images have width/height and lazy loading; the map and videos load only when needed.</li>
           </ul>
         </section>
 
         <!-- ===== doc13 ===== -->
         <section id="doc13" class="doc13 reveal" aria-labelledby="doc13-title">
-          <!-- (doc13 html) -->
-          <h2 id="doc13-title">13. Support / Contact</h2>
+          <h2 id="doc13-title">13. Browser Support</h2>
+          <table class="doc-table">
+            <thead>
+              <tr><th>Browser</th><th>Support</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Chrome, Edge, Firefox, Safari (latest 2 versions)</td><td>✅ Full</td></tr>
+              <tr><td>Android Chrome, iOS Safari</td><td>✅ Full</td></tr>
+              <tr><td>Internet Explorer 11</td><td>❌ Not supported</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ===== doc14 ===== -->
+        <section id="doc14" class="doc14 reveal" aria-labelledby="doc14-title">
+          <h2 id="doc14-title">14. Sources &amp; Credits</h2>
+          <table class="doc-table">
+            <thead>
+              <tr><th>Resource</th><th>Version</th><th>License</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap</a></td>
+                <td>5.3.3</td>
+                <td><a href="https://github.com/twbs/bootstrap/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://icons.getbootstrap.com" target="_blank" rel="noopener">Bootstrap Icons</a></td>
+                <td>1.11.3</td>
+                <td><a href="https://github.com/twbs/icons/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">Lenis</a> (smooth scrolling)</td>
+                <td>1.1.13</td>
+                <td><a href="https://github.com/darkroomengineering/lenis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://rsms.me/inter/" target="_blank" rel="noopener">Inter</a> font (via <a href="https://fontsource.org/fonts/inter" target="_blank" rel="noopener">Fontsource</a>)</td>
+                <td>variable</td>
+                <td>SIL Open Font License 1.1 – <code>assets/fonts/Inter-OFL.txt</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://fonts.google.com/specimen/Baloo+2" target="_blank" rel="noopener">Baloo 2</a> font (via <a href="https://fontsource.org/fonts/baloo-2" target="_blank" rel="noopener">Fontsource</a>)</td>
+                <td>variable</td>
+                <td>SIL Open Font License 1.1 – <code>assets/fonts/Baloo2-OFL.txt</code></td>
+              </tr>
+              <tr>
+                <td>Images</td>
+                <td>–</td>
+                <td>Demo images are for the live preview only and are not included in the download. The package contains placeholder images.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ===== doc15 ===== -->
+        <section id="doc15" class="doc15 reveal" aria-labelledby="doc15-title">
+          <h2 id="doc15-title">15. Change Log</h2>
+          <pre class="doc-code"><code>v1.0.0 – initial release
+- 20 responsive HTML pages, including 4 home page designs
+- Bootstrap 5.3.3 + vanilla JavaScript, no build tools
+- Client-side form validation, ready to connect to a form service
+- Blog search, cookie notice, accessible menus and sliders</code></pre>
+        </section>
+
+        <!-- ===== doc16 ===== -->
+        <section id="doc16" class="doc16 reveal" aria-labelledby="doc16-title">
+          <h2 id="doc16-title">16. Troubleshooting</h2>
+          <h3>Forms show "Thank you" but I receive nothing</h3>
+          <p>
+            No <code>data-endpoint</code> is set on the form yet. See
+            <a href="#doc6">Forms</a>.
+          </p>
+          <h3>Images or styles are missing online but fine on my computer</h3>
+          <ul class="doc-list">
+            <li>Check the upper/lower case of file and folder names (most hosts are case-sensitive).</li>
+            <li>Make sure the whole <code>assets/</code> folder was uploaded.</li>
+            <li>Open the browser's developer tools (F12) → Console / Network to see which file is missing.</li>
+          </ul>
+          <h3>Search shows no results</h3>
+          <p>
+            Search only looks at the post cards on <code>our-blog.html</code>.
+            Check that the words appear in a card's title or excerpt.
+          </p>
+          <h3>Old version still shows after changes</h3>
+          <p>Clear the browser cache or do a hard reload (<kbd>Ctrl</kbd>+<kbd>F5</kbd>).</p>
+          <h3>Smooth scrolling feels too slow or too fast</h3>
+          <p>
+            Change <code>duration</code> (seconds) in the "Start Lenis" block of
+            <code>active.js</code>.
+          </p>
+        </section>
+
+        <!-- ===== doc17 ===== -->
+        <section id="doc17" class="doc17 reveal" aria-labelledby="doc17-title">
+          <h2 id="doc17-title">17. Support</h2>
           <p>For template support or customization:</p>
           <ul class="doc-list">
             <li>
@@ -405,6 +673,10 @@ requestAnimationFrame(tick);</code></pre>
               >
             </li>
           </ul>
+          <p>
+            Please include the page name and a short description or screenshot
+            of the issue.
+          </p>
           <div class="doc-footer-note">Thanks for choosing Kidora 💛</div>
         </section>
 
@@ -417,6 +689,8 @@ requestAnimationFrame(tick);</code></pre>
       <p>© Kidora. All rights reserved.</p>
     </footer>
 
+    <!-- Lenis 1.1.13: same local copy and settings as the template -->
+    <script src="assets/js/lenis.min.js" defer></script>
     <script src="assets/js/app.js" defer></script>
   </body>
 </html>

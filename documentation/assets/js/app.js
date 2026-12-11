@@ -2,50 +2,41 @@
 (() => {
   'use strict';
 
-  // Initialize Lenis for smooth scrolling
-  let lenis;
-  
-  function initLenis() {
-    // Load Lenis from CDN
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js';
-    script.onload = () => {
-      lenis = new Lenis({
-        duration: 2,
+  // Smooth scrolling with Lenis 1.1.13 (local copy in assets/js/lenis.min.js),
+  // same settings as the template's assets/js/active.js.
+  // syncTouch: false keeps native scrolling on phones and tablets.
+  const lenis = window.Lenis
+    ? new Lenis({
+        duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-        mouseMultiplier: 1,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-      });
+        smoothWheel: true,
+        syncTouch: false,
+      })
+    : null; // without Lenis the page simply uses native scrolling
 
-      // Lenis scroll event
-      lenis.on('scroll', (e) => {
-        // Update parallax layers
-        updateParallaxLayers(e.scroll);
-        
-        // Update active navigation
-        updateActiveNavigation();
-        
-        // Update back to top button
-        updateBackToTopButton(e.scroll);
-      });
-
-      // Start Lenis animation loop
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    };
-    document.head.appendChild(script);
+  // Parallax, active menu link and back-to-top button follow the scroll position
+  function onScroll(scroll) {
+    updateParallaxLayers(scroll);
+    updateActiveNavigation();
+    updateBackToTopButton(scroll);
   }
 
-  // Initialize Lenis
-  initLenis();
+  if (lenis) {
+    lenis.on('scroll', (e) => onScroll(e.scroll));
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+  } else {
+    window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
+  }
+
+  // Scroll to a position: Lenis when available, native smooth scrolling otherwise
+  function scrollToY(y) {
+    if (lenis) lenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
 
   // Theme Toggle Functionality
   function initThemeToggle() {
@@ -222,14 +213,11 @@
       const targetId = link.getAttribute('href').substring(1);
       const targetElement = document.getElementById(targetId);
       
-      if (targetElement && lenis) {
-        const headerHeight = 76; // Height of fixed header
-        const targetPosition = targetElement.offsetTop - headerHeight;
-        
-        lenis.scrollTo(targetPosition, {
-          duration: 1.5,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-        });
+      if (targetElement) {
+        // page position of the section, minus the fixed header and a little air
+        const header = document.querySelector('.doc-header');
+        const offset = (header ? header.offsetHeight : 76) + 16;
+        scrollToY(targetElement.getBoundingClientRect().top + window.scrollY - offset);
       }
     }, { passive: false });
   });
@@ -252,7 +240,9 @@
         await navigator.clipboard.writeText(code);
         block.setAttribute('data-copied', 'Copied!');
         setTimeout(() => block.removeAttribute('data-copied'), 1200);
-      } catch {}
+      } catch {
+        // Clipboard access can be refused (e.g. page opened as a local file); the code stays selectable.
+      }
     });
   });
 
@@ -267,12 +257,7 @@
   
   // Back to top click handler
   back && back.addEventListener('click', () => {
-    if (lenis) {
-      lenis.scrollTo(0, {
-        duration: 2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-      });
-    }
+    scrollToY(0);
   }, { passive: true });
 
   // Mouse movement parallax effect for interactive elements
