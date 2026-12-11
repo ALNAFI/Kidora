@@ -281,8 +281,8 @@ function initPreloader() {
     }
   }, 5000);
 }
+// Run once. initPreloader() itself waits for window "load" (or hides at once if the page is already loaded).
 document.addEventListener("DOMContentLoaded", initPreloader);
-window.addEventListener("load", initPreloader);
 /*================================ End Preloader ================================*/
 /* ================================  Start Cookie Alert ================================  */
 class KidoraCookieAlert {
