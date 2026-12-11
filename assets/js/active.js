@@ -687,51 +687,27 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 /* ================================  End AboutusS3 5003 ================================  */
 
-/* ================================  Start AboutusS4 5004 ================================  */
-(function () {
-  function revealAU4(
-    selector = ".js-aboutusS4-reveal",
-    options = { threshold: 0.2 }
-  ) {
-    const el = document.querySelector(selector);
-    if (!el) return;
-
-    if (!("IntersectionObserver" in window)) {
-      el.classList.add("aboutusS4-visible");
-      return;
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("aboutusS4-visible");
-          animateNumbers(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    }, options);
-
-    io.observe(el);
-  }
-
-  function animateNumbers(scope) {
-    const nums = scope.querySelectorAll(".aboutusS4-num[data-target]");
-    nums.forEach((n) => {
+/* ================================  Start Shared Reveal + Count-up 5004 ================================  */
+// One helper for every "stats" section that fades in and counts up its numbers:
+// About Us S4, kindergartenS3 / S6 / S10 and privatenannyS5.
+//   Kidora.revealCounter("aboutusS4") looks for:
+//     .js-aboutusS4-reveal            the section wrapper (first match only)
+//     .aboutusS4-num[data-target]     numbers to count up to data-target (a "+" in the text is kept)
+//   and adds the class "aboutusS4-visible" to the wrapper when it scrolls into view.
+window.Kidora = window.Kidora || {};
+(function (Kidora) {
+  function animateNumbers(scope, prefix) {
+    scope.querySelectorAll("." + prefix + "-num[data-target]").forEach((n) => {
       const target = parseInt(n.getAttribute("data-target"), 10);
       if (isNaN(target)) return;
 
-      const originalText = n.textContent;
-      const hasPlus = originalText.includes("+");
-
-      const start = 0;
-      const dur = 1200;
+      const hasPlus = n.textContent.includes("+");
+      const dur = 1200; // ms
       const startTime = performance.now();
 
       function tick(now) {
         const p = Math.min((now - startTime) / dur, 1);
-        const val = Math.floor(
-          start + (target - start) * (0.5 - Math.cos(Math.PI * p) / 2)
-        );
+        const val = Math.floor(target * (0.5 - Math.cos(Math.PI * p) / 2)); // ease-in-out from 0
         n.textContent = hasPlus ? `${val}+` : `${val}`;
         if (p < 1) requestAnimationFrame(tick);
       }
@@ -739,10 +715,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => revealAU4());
-})();
+  Kidora.revealCounter = function (prefix, options = { threshold: 0.2 }) {
+    const el = document.querySelector(".js-" + prefix + "-reveal");
+    if (!el) return; // section not on this page
 
-/* ================================  End AboutusS4 5004 ================================  */
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add(prefix + "-visible");
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add(prefix + "-visible");
+          animateNumbers(entry.target, prefix);
+          io.unobserve(entry.target);
+        }
+      });
+    }, options);
+
+    io.observe(el);
+  };
+})(window.Kidora);
+
+// About Us S4
+document.addEventListener("DOMContentLoaded", () => Kidora.revealCounter("aboutusS4"));
+
+/* ================================  End Shared Reveal + Count-up 5004 ================================  */
 /* ================================  Start Aboutus ================================  */
 
 /* ================================  Start FAQs 1300 ================================  */

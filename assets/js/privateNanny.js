@@ -217,61 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ===============================END private nanny S4 3004===========================
 // =============================Start private nanny S5 3005===========================
 // privatenannyS5: scroll reveal + (optional) count-up on reveal
-(function () {
-  function revealAU4(
-    selector = ".js-privatenannyS5-reveal",
-    options = { threshold: 0.2 }
-  ) {
-    const el = document.querySelector(selector);
-    if (!el) return;
-
-    if (!("IntersectionObserver" in window)) {
-      el.classList.add("privatenannyS5-visible");
-      return;
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("privatenannyS5-visible");
-          // optional: animate numbers
-          animateNumbers(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    }, options);
-
-    io.observe(el);
-  }
-
-  function animateNumbers(scope) {
-    const nums = scope.querySelectorAll(".privatenannyS5-num[data-target]");
-    nums.forEach((n) => {
-      const target = parseInt(n.getAttribute("data-target"), 10);
-      if (isNaN(target)) return;
-
-      // Store original text to preserve symbols like "+"
-      const originalText = n.textContent;
-      const hasPlus = originalText.includes("+");
-
-      const start = 0;
-      const dur = 1200; // ms
-      const startTime = performance.now();
-
-      function tick(now) {
-        const p = Math.min((now - startTime) / dur, 1);
-        const val = Math.floor(
-          start + (target - start) * (0.5 - Math.cos(Math.PI * p) / 2)
-        ); // ease-in-out
-        n.textContent = hasPlus ? `${val}+` : `${val}`;
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => revealAU4());
-})();
+document.addEventListener("DOMContentLoaded", () => Kidora.revealCounter("privatenannyS5")); // shared helper in active.js
 // ===============================END private nanny S5 3005===========================
 // =============================Start private nanny S6 3006===========================
 // Play & Learn S5: reveal left->right on enter, fade right->left on leave
