@@ -2567,6 +2567,7 @@
 
 .newsletter-input {
   flex: 1;
+  min-width: 0; /* lets the field shrink so the button stays inside narrow columns */
   padding: 12px 16px;
   border: 1px solid #e2dada;
   border-radius: 8px;

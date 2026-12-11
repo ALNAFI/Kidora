@@ -880,6 +880,8 @@ html {
   font-family: "Inter", sans-serif;
   position: relative;
   overflow: visible;
+  /* clip the decorative diamonds/overlays at the screen edge: no sideways scroll (vertical overflow stays visible) */
+  overflow-x: clip;
   background: #ffffff url("../img/aboutUs/abs1overlay.png") center/cover
     no-repeat;
 }
@@ -1482,6 +1484,7 @@ html {
   --ks5-accent-2: #ffaf9f;
   --ks5-soft: #fde7e2;
   color: var(--ks5-ink);
+  overflow-x: clip; /* the media decoration (::after, right: -34px) must not widen the page on phones */
 }
 
 .kindergartenS5-eyebrow {
