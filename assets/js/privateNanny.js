@@ -20,6 +20,7 @@
   let lastTrigger = null; // remember which element opened the drawer
 
   const open = () => {
+    panel.inert = false; // closed drawer is inert: its links are not tabbable until it opens
     panel.setAttribute("aria-hidden", "false");
     dim.classList.add("is-on");
     // ✨ removed: document.body.classList.add('body--pn1Lock');
@@ -28,6 +29,7 @@
 
   const closeDrawer = () => {
     panel.setAttribute("aria-hidden", "true");
+    panel.inert = true;
     dim.classList.remove("is-on");
     // ✨ removed: document.body.classList.remove('body--pn1Lock');
     if (lastTrigger) {

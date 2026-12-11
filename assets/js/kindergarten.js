@@ -19,6 +19,7 @@
   let lastTrigger = null; // remember which element opened the drawer
 
   const open = () => {
+    panel.inert = false; // closed drawer is inert: its links are not tabbable until it opens
     panel.setAttribute("aria-hidden", "false");
     dim.classList.add("is-on");
     close?.focus(); // move focus into panel for accessibility
@@ -26,6 +27,7 @@
 
   const closeDrawer = () => {
     panel.setAttribute("aria-hidden", "true");
+    panel.inert = true;
     dim.classList.remove("is-on");
     if (lastTrigger) {
       lastTrigger.focus();
