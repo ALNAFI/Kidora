@@ -701,14 +701,23 @@
   font-size: 0.8em; /* the decorative asterisk */
 }
 
-/* Small screens: the pill would scale down to unreadable text, so it keeps a
-   readable 14px and grows to fit the words instead. */
+/* Small screens: keep the badge text readable (14px). The pill may not be wider than
+   the white circle at that height (about 27.8cqw), so the words wrap to two lines
+   on phones instead of spilling over the photo. */
 @media (max-width: 991.98px) {
   .kindergartenS1-badge {
+    display: block; /* asterisk flows inline with the first line */
     width: max-content;
+    max-width: 26cqw;
     height: auto;
-    padding: 0.35em 0.9em;
+    padding: 0.3em 0.7em;
+    border-radius: 1em;
     font-size: 14px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .kindergartenS1-badge span {
+    margin-right: 0.3em;
   }
 }
 
