@@ -3290,7 +3290,9 @@ html.lenis {
   display: block;
 }
 
+/* Grow to fill the stretched card so Read More always sits on the bottom edge */
 .bloggrid-body {
+  flex: 1 1 auto;
   padding: 16px 18px 10px;
   background: #f9f5f4;
 }
