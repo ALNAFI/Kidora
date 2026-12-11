@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", function () {
       collapse.hide();
     }
   });
+
+  // Esc closes the open mobile menu and puts focus back on the toggler
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !isCollapsedOpen()) return;
+    bootstrap.Collapse.getOrCreateInstance(nav).hide();
+    toggler.focus();
+  });
 });
 
 // Start Mobile Submenu Toggle (click only on <992px)
@@ -336,8 +343,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const isDesktop = () => window.innerWidth >= 992;
 
   // Desktop animation helpers
+  // Keep the toggle's aria-expanded in step with its menu
+  function setExpanded(menu, open) {
+    const toggle = menu.parentElement.querySelector(":scope > .dropdown-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
   function animateDesktopDropdownOpen(menu) {
     if (!isDesktop()) return;
+    setExpanded(menu, true);
 
     menu.style.display = "block";
     menu.style.opacity = "0";
@@ -374,6 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function animateDesktopDropdownClose(menu) {
     if (!isDesktop()) return;
+    setExpanded(menu, false);
 
     // Immediate close - no stagger for closing
     menu.style.opacity = "0";
@@ -398,6 +413,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function animateDesktopSubmenuOpen(menu) {
     if (!isDesktop()) return;
+    setExpanded(menu, true);
 
     menu.style.display = "block";
     menu.style.opacity = "0";
@@ -434,6 +450,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function animateDesktopSubmenuClose(menu) {
     if (!isDesktop()) return;
+    setExpanded(menu, false);
 
     // Immediate close - no stagger for closing
     menu.style.opacity = "0";
@@ -525,6 +542,65 @@ document.addEventListener("DOMContentLoaded", function () {
     submenu.addEventListener("mouseleave", function () {
       if (!isDesktop()) return;
       animateDesktopSubmenuClose(menu);
+    });
+  });
+
+  // Keyboard support (desktop): the menus above open on hover, so keyboard users get
+  // Enter / Space / ArrowDown to open (focus moves to the first link), Esc to close
+  // (focus returns to the toggle), and a menu closes when focus leaves it.
+  // The 60 ms wait lets the open animation make the menu visible before focusing.
+  const isOpen = (menu) => menu.style.display === "block";
+  const focusFirst = (menu) =>
+    setTimeout(() => menu.querySelector(":scope > li > a, :scope > li > .dropdown-item")?.focus(), 60);
+
+  mainDropdowns.forEach((dropdown) => {
+    const toggle = dropdown.querySelector(":scope > .dropdown-toggle");
+    const menu = dropdown.querySelector(":scope > .dropdown-menu");
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("keydown", (e) => {
+      if (!isDesktop() || !["Enter", " ", "ArrowDown"].includes(e.key)) return;
+      e.preventDefault();
+      mainDropdowns.forEach((other) => {
+        const otherMenu = other.querySelector(":scope > .dropdown-menu");
+        if (other !== dropdown && otherMenu && isOpen(otherMenu)) animateDesktopDropdownClose(otherMenu);
+      });
+      animateDesktopDropdownOpen(menu);
+      focusFirst(menu);
+    });
+    dropdown.addEventListener("keydown", (e) => {
+      if (!isDesktop() || e.key !== "Escape" || !isOpen(menu)) return;
+      animateDesktopDropdownClose(menu);
+      toggle.focus();
+    });
+    dropdown.addEventListener("focusout", (e) => {
+      if (!isDesktop() || dropdown.contains(e.relatedTarget)) return;
+      if (isOpen(menu)) animateDesktopDropdownClose(menu);
+    });
+  });
+
+  submenuDropdowns.forEach((submenu) => {
+    const toggle = submenu.querySelector(":scope > .dropdown-toggle");
+    const menu = submenu.querySelector(":scope > .dropdown-menu");
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("keydown", (e) => {
+      if (!isDesktop() || !["Enter", " ", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      animateDesktopSubmenuOpen(menu);
+      focusFirst(menu);
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (!isDesktop() || !["Escape", "ArrowLeft"].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation(); // close only this submenu, keep the parent menu open
+      animateDesktopSubmenuClose(menu);
+      toggle.focus();
+    });
+    submenu.addEventListener("focusout", (e) => {
+      if (!isDesktop() || submenu.contains(e.relatedTarget)) return;
+      if (isOpen(menu)) animateDesktopSubmenuClose(menu);
     });
   });
 
