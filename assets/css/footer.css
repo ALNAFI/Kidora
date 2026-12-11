@@ -61,7 +61,7 @@
   border-radius: 999px;
   border: 0;
   padding: 0 1.1rem;
-  background: #f47b6a;
+  background: #c55143;
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -93,7 +93,7 @@
 .footx-btn:hover,
 .footx-btn:focus-visible {
   background: #fff;
-  color: #f47b6a;
+  color: #c55143;
   transform: translateY(-50%) scale(1.05);
   box-shadow: 0 12px 32px rgba(244, 123, 106, 0.4);
   outline: none;
@@ -102,7 +102,7 @@
   left: 0;
 }
 .footx-btn:hover::before {
-  border-color: #f47b6a;
+  border-color: #c55143;
 }
 
 .text-salmon {

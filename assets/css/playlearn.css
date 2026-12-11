@@ -30,11 +30,11 @@ body {
 }
 .navbar.nav-dark .nav-link:hover,
 .navbar.nav-dark .nav-link:focus {
-  color: #f47b6a;
+  color: #bf4b3d;
   text-decoration: none;
 }
 .navbar.nav-dark .nav-link.active {
-  color: #f47b6a;
+  color: #bf4b3d;
 } 
 @media (min-width: 992px) {
     .nav-item.dropdown > .dropdown-menu {
@@ -250,7 +250,7 @@ body {
 
 .btn-cta {
   position: relative;
-  background: #f47b6a;
+  background: #c55143;
   color: #fff;
   border: 0;
   padding: 0.9rem 1.6rem;
@@ -286,7 +286,7 @@ body {
 .btn-cta:hover,
 .btn-cta:focus-visible {
   background: #fff;
-  color: #f47b6a;
+  color: #c55143;
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 12px 32px rgba(244, 123, 106, 0.4);
 }
@@ -294,7 +294,7 @@ body {
   left: 0;
 }
 .btn-cta:hover::before {
-  border-color: #f47b6a;
+  border-color: #c55143;
 }
 @media (min-width: 1200px) {
   .navbar .container {
@@ -845,7 +845,7 @@ body {
 }
 
 .playlearnS3-eyebrow {
-  color: #ff8b7f;
+  color: #c1544b;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1084,7 +1084,7 @@ body {
 }
 
 .playlearnS4-eyebrow {
-  color: #ff8b7f;
+  color: #bb4e46;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1235,7 +1235,7 @@ body {
 
 /* ----------------------------------------------start play learn S5 4006-------------------------------------------------------- */
 .playlearnS5-section {
-  --playlearnS5-primary: #ff746d;
+  --playlearnS5-primary: #ce4744;
   --playlearnS5-muted: #616f83;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
     sans-serif;
@@ -1243,7 +1243,7 @@ body {
 }
 
 .playlearnS5-eyebrow {
-  color: #ff8b7f;
+  color: #c1544b;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1301,8 +1301,8 @@ body {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: #ff746d;
-  color: #0c1f4d;
+  background: #ce4744;
+  color: #fff;
   font-weight: 800;
   border: 5px solid #fff5f4;
   z-index: 2;
@@ -1362,8 +1362,8 @@ body {
 .playlearnS5-btn-primary {
   --bs-btn-bg: var(--playlearnS5-primary);
   --bs-btn-border-color: var(--playlearnS5-primary);
-  --bs-btn-hover-bg: #ff5a50;
-  --bs-btn-hover-border-color: #ff5a50;
+  --bs-btn-hover-bg: #dc3732;
+  --bs-btn-hover-border-color: #dc3732;
   --bs-btn-color: #fff;
   --bs-btn-hover-color: #fff;
   border-radius: 999px;
@@ -1409,7 +1409,7 @@ body {
 .playlearnS6-section {
   --pl6-ink: #0e2340;
   --pl6-muted: #63728c;
-  --pl6-coral: #ff746d;
+  --pl6-coral: #c84240;
   --pl6-bg: #fff5f5;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
     sans-serif;
@@ -1919,7 +1919,7 @@ body {
 }
 
 .playlearnS8-eyebrow {
-  color: var(--s8-accent);
+  color: #ce4744;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -2428,7 +2428,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #ff9a90;
+  color: #b85a53;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
@@ -2470,12 +2470,12 @@ body {
 }
 
 .playlearnS10-cta {
-  --bg: var(--s10-accent);
-  --bg-hover: #ff5b50;
+  --bg: #ce4744;
+  --bg-hover: #c13b3a;
   --ring: rgba(255, 255, 255, 0.35);
   border: 0;
   background: var(--bg);
-  color: #0c1f4d;
+  color: #fff;
   padding: 0.9rem 1.4rem;
   font-weight: 800;
   border-radius: 999px;
@@ -2489,6 +2489,7 @@ body {
 .playlearnS10-cta:hover,
 .playlearnS10-cta:focus-visible {
   background: var(--bg-hover);
+  color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 14px 30px rgba(255, 116, 109, 0.35);
   text-decoration: none;
@@ -2693,7 +2694,7 @@ body {
 }
 
 .playlearnS11-btn:hover {
-  background: #ff7162;   color: #fff; }
+  background: #d0463b;   color: #fff; }
 
 .playlearnS11-overlay {
   position: absolute;
@@ -2782,7 +2783,7 @@ body {
   border-radius: 999px;
   border: 0;
   padding: 0 1.1rem;
-  background: #f47b6a;
+  background: #c55143;
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -2814,7 +2815,7 @@ body {
 .footx-btn:hover,
 .footx-btn:focus-visible {
   background: #fff;
-  color: #f47b6a;
+  color: #c55143;
   transform: translateY(-50%) scale(1.05);
   box-shadow: 0 12px 32px rgba(244, 123, 106, 0.4);
   outline: none;
@@ -2823,7 +2824,7 @@ body {
   left: 0;
 }
 .footx-btn:hover::before {
-  border-color: #f47b6a;
+  border-color: #c55143;
 }
 
 .text-salmon {

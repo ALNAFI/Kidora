@@ -448,7 +448,7 @@
 
 .btn-cta {
   position: relative;
-  background: #f47b6a;
+  background: #c55143;
   color: #fff;
   border: 0;
   padding: 0.9rem 1.6rem;
@@ -484,7 +484,7 @@
 .btn-cta:hover,
 .btn-cta:focus-visible {
   background: #fff;
-  color: #f47b6a;
+  color: #c55143;
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 12px 32px rgba(244, 123, 106, 0.4);
 }
@@ -492,7 +492,7 @@
   left: 0;
 }
 .btn-cta:hover::before {
-  border-color: #f47b6a;
+  border-color: #c55143;
 }
 @media (min-width: 1200px) {
   .navbar .container {
@@ -873,7 +873,7 @@ html {
 .kindergartenS2-section {
   --kindergartenS2-ink: #0e2340;
   --kindergartenS2-muted: #616f83;
-  --kindergartenS2-primary: #ff746d;
+  --kindergartenS2-primary: #ce4744;
   --kindergartenS2-pill: #fdf0ee;
   --kindergartenS2-surface: #fff5f2;
 
@@ -910,7 +910,7 @@ html {
 }
 
 .kindergartenS2-eyebrow {
-  color: #ff8b7f;
+  color: #c1544b;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1007,7 +1007,7 @@ html {
 }
 .kindergartenS2-cta:hover {
   transform: translateY(-3px);
-  background: #ff5a50;
+  background: #dc3732;
   box-shadow: 0 14px 32px var(--shadow);
 }
 
@@ -1488,7 +1488,7 @@ html {
 }
 
 .kindergartenS5-eyebrow {
-  color: #ff9a87;
+  color: #b85b4a;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -1882,8 +1882,8 @@ html {
 }
 
 .kindergartenS6-bg {
-  --au4-coral: #ff7162;
-  --au4-coral-2: #ff7162;
+  --au4-coral: #d0463b;
+  --au4-coral-2: #d0463b;
   position: relative;
   padding: 3.25rem 0;
   color: #fff;
@@ -1911,11 +1911,11 @@ html {
   z-index: 1;
   background: radial-gradient(
         circle at 20px 21px,
-        #ff7162 20px,
+        #d0463b 20px,
         transparent 21px
       )
       0 0/80px 42px repeat-x,
-    radial-gradient(circle at 60px 21px, #ff7162 20px, transparent 21px) 0 0/80px
+    radial-gradient(circle at 60px 21px, #d0463b 20px, transparent 21px) 0 0/80px
       42px repeat-x;
 }
 .kindergartenS6-bg::before {
@@ -1994,7 +1994,7 @@ html {
 .kindergartenS6-grade-circle.grade-1,
 .kindergartenS6-grade-circle.grade-2,
 .kindergartenS6-grade-circle.grade-4 {
-  background: #ff7162;
+  background: #d0463b;
 }
 
 .kindergartenS6-grade-circle.grade-3 {
@@ -2099,7 +2099,7 @@ html {
 /* ----------------------------------------------Start kindergartenS7 3006-------------------------------------------------------- */
 
 .kindergartenS7-section {
-  --kindergartenS7-primary: #ff746d;
+  --kindergartenS7-primary: #ce4744;
   --kindergartenS7-muted: #616f83;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
     sans-serif;
@@ -2107,7 +2107,7 @@ html {
 }
 
 .kindergartenS7-eyebrow {
-  color: #ff8b7f;
+  color: #c1544b;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -2166,8 +2166,8 @@ html {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: #ff746d;
-  color: #0c1f4d;
+  background: #ce4744;
+  color: #fff;
   font-weight: 800;
   border: 5px solid #fff5f4;
   z-index: 2;
@@ -2230,8 +2230,8 @@ html {
 .kindergartenS7-btn-primary {
   --bs-btn-bg: var(--kindergartenS7-primary);
   --bs-btn-border-color: var(--kindergartenS7-primary);
-  --bs-btn-hover-bg: #ff5a50;
-  --bs-btn-hover-border-color: #ff5a50;
+  --bs-btn-hover-bg: #dc3732;
+  --bs-btn-hover-border-color: #dc3732;
   --bs-btn-color: #fff;
   --bs-btn-hover-color: #fff;
   border-radius: 999px;
@@ -2999,7 +2999,7 @@ html {
 }
 
 .kindergartenS11-btn:hover {
-  background: #ff7162;
+  background: #d0463b;
   color: #fff;
 }
 
@@ -3091,7 +3091,7 @@ html {
   border-radius: 999px;
   border: 0;
   padding: 0 1.1rem;
-  background: #f47b6a;
+  background: #c55143;
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -3123,7 +3123,7 @@ html {
 .footx-btn:hover,
 .footx-btn:focus-visible {
   background: #fff;
-  color: #f47b6a;
+  color: #c55143;
   transform: translateY(-50%) scale(1.05);
   box-shadow: 0 12px 32px rgba(244, 123, 106, 0.4);
   outline: none;
@@ -3132,7 +3132,7 @@ html {
   left: 0;
 }
 .footx-btn:hover::before {
-  border-color: #f47b6a;
+  border-color: #c55143;
 }
 
 .text-salmon {
