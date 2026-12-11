@@ -650,6 +650,9 @@
   margin-top: -1%;
   margin-bottom: -15%;
   background: #fff;
+  /* lets the headline below size itself in "cqw" (1cqw = 1% of this section's width),
+     so it scales exactly with the full-width hero image */
+  container-type: inline-size;
 }
 
 .kindergartenS1hero {
@@ -661,12 +664,50 @@
   z-index: 1;
 }
 
+/* Hero headline: real text placed on the white circle of the hero image.
+   All sizes are in cqw (see .kindergartenS1), measured on the 1920px-wide image:
+   value in cqw = pixels in the image / 19.2. Change the words freely; keep them short
+   so they stay inside the circle. */
 .kindergartenS1-content {
   position: absolute;
-  top: 18%;
-  left: 10%;
+  top: 11.3cqw; /* top of the badge: 217px */
+  left: 28.96cqw; /* horizontal centre of the circle: 556px */
+  transform: translateX(-50%);
   z-index: 3;
-  color: #0f2a51;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Baloo 2", "Inter", sans-serif;
+}
+
+.kindergartenS1-badge {
+  display: flex; /* block-level: no text-line height around it, so it scales cleanly */
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  width: 12.81cqw; /* 246px */
+  padding-right: 0.52cqw; /* text sits slightly left of centre, as in the design */
+  height: 1.72cqw; /* 33px */
+  margin: 0 auto;
+  border: max(1px, 0.06cqw) solid #fbe4e3;
+  border-radius: 999px;
+  background: #fbeeed;
+  color: #ff7162;
+  font-size: 0.932cqw; /* 17.9px */
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kindergartenS1-badge span {
+  font-size: 0.8em; /* the decorative asterisk */
+}
+
+.kindergartenS1-title {
+  margin: 1.094cqw 0 0; /* first line starts at 283px */
+  color: #0c1f4d;
+  font-family: inherit;
+  font-size: 4.124cqw; /* 79.2px */
+  font-weight: 700;
+  line-height: 1.1365; /* 90px between the two lines */
 }
 
 .kindergartenS1-ringWrap {
