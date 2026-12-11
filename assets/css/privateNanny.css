@@ -5,6 +5,10 @@
 .text-salmon {
   color: #f47b6a;
 }
+/* the top bar is light here: darker salmon keeps the labels readable (WCAG AA) */
+.topvarbg-navy .text-salmon {
+  color: #a35247 !important;
+}
 .topbar-follow {
   position: relative;
   padding-right: 2.65rem;
@@ -934,7 +938,7 @@
 .privatenannyS2-card.is-active,
 .privatenannyS2-card:hover {
   background: var(--pn2-coral);
-  color: #fff;
+  color: #0c1f4d;
   transform: translateY(-6px);
   box-shadow: 0 12px 24px rgba(255, 109, 98, 0.35);
 }
@@ -962,7 +966,7 @@
 }
 .privatenannyS2-card.is-active .privatenannyS2-text,
 .privatenannyS2-card:hover .privatenannyS2-text {
-  color: #fff;
+  color: #0c1f4d;
 }
 
 .privatenannyS2--js .privatenannyS2-anim {
@@ -1390,14 +1394,14 @@
 /* ----------------------------------------------Start private nanny S6 3006-------------------------------------------------------- */
 .privatenannyS6-section {
   --privatenannyS6-primary: #ff746d;
-  --privatenannyS6-muted: #6b7a90;
+  --privatenannyS6-muted: #616f83;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
     sans-serif;
   background: #fff;
 }
 
 .privatenannyS6-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1457,7 +1461,7 @@
   height: 66px;
   border-radius: 50%;
   background: #ff746d;
-  color: #fff;
+  color: #0c1f4d;
   font-weight: 800;
   border: 5px solid #fff5f4;
   z-index: 2;
@@ -1514,7 +1518,7 @@
 }
 .privatenannyS6-meta .privatenannyS6-meta-value {
   font-size: 0.9rem;
-  color: #ff9286;
+  color: #a45e56;
   font-weight: 600;
 }
 .privatenannyS6-btn-primary {
@@ -1799,7 +1803,7 @@
   --pn8-navy: #0f2346;
   --pn8-coral: #ff6d62;
   --pn8-text: #1f2b3a;
-  --pn8-muted: #6c7a8a;
+  --pn8-muted: #626e7d;
 
   background: var(--pn8-bg);
   overflow: hidden;
@@ -1948,7 +1952,7 @@
 /* ----------------------------------------------Start private nanny S9 3009-------------------------------------------------------- */
 .privatenannyS9-section {
   --pds3-ink: #18243b;
-  --pds3-muted: #6b7a90;
+  --pds3-muted: #616f83;
   --pds3-primary: #ff746d;
   --pds3-bg: #ffffff;
 
@@ -2102,7 +2106,7 @@
 }
 
 .privatenannyS10-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
 }
 .privatenannyS10-titlem {
   color: #18243b;
@@ -2171,7 +2175,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #6b7280;
+  color: #6a717f;
   margin-bottom: 8px;
 }
 .privatenannyS10-meta-icon {
@@ -2197,7 +2201,7 @@
 
 .privatenannyS10-excerpt {
   font-size: 12.5px;
-  color: #7b8597;
+  color: #697180;
   margin: 0 0 14px;
 }
 
@@ -2249,7 +2253,7 @@
 .privatenannyS11 {
   --pn11-coral: #f47d6b;
   --pn11-coral-dark: #e26957;
-  --pn11-text-on-coral: #ffffff;
+  --pn11-text-on-coral: #0c1f4d;
   --pn11-gap: 24px;
   margin-bottom: -15px;
 }

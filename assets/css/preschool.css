@@ -6,6 +6,10 @@
 .text-salmon {
   color: #f47b6a;
 }
+/* the top bar is light here: darker salmon keeps the labels readable (WCAG AA) */
+.topvarbg-navy .text-salmon {
+  color: #a35247 !important;
+}
 .topbar-follow {
   position: relative;
   padding-right: 2.65rem;
@@ -808,7 +812,7 @@
 .preschoolS2 {
   --ps2-navy: #0f2346;
   --ps2-coral: #ff6d62;
-  --ps2-muted: #70809a;
+  --ps2-muted: #68778f;
   background: #fff;
   padding-block: clamp(60px, 9vw, 60px);
   position: relative;
@@ -1138,7 +1142,7 @@
 /* =======================================  Start Pre School S4 3004======================================= */
 .preschoolS4-section {
   --preschoolS4-ink: #18243b;
-  --preschoolS4-muted: #6b7a90;
+  --preschoolS4-muted: #616f83;
   --preschoolS4-primary: #ff746d;
   --preschoolS4-soft: #fff1ee;
 
@@ -1157,7 +1161,7 @@
 }
 
 .preschoolS4-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1263,7 +1267,7 @@
 }
 
 .preschoolS5-subtitle {
-  color: #ff6b5a;
+  color: #c45245;
   font-weight: 500;
   font-size: 0.95rem;
   margin-bottom: 0.5rem;
@@ -1383,7 +1387,7 @@
   --px-card: #fff5f4;
   --px-stroke: #e2dada;
   --px-navy: #0c2340;
-  --px-muted: #77839a;
+  --px-muted: #687286;
   --px-accent: #ff6b5b;
 }
 
@@ -1407,7 +1411,7 @@
   font-size: 14px;
 }
 .preschoolS6-kicker span {
-  color: var(--px-accent);
+  color: #bb4f43;
   margin-right: 6px;
 }
 .preschoolS6-title {
@@ -1439,7 +1443,7 @@
 }
 .preschoolS6-active {
   background: var(--px-accent);
-  color: #fff;
+  color: #0c1f4d;
 }
 
 .preschoolS6-grid {
@@ -1476,7 +1480,7 @@
 }
 .preschoolS6-featured {
   background: var(--px-accent);
-  color: #fff;
+  color: #0c1f4d;
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 10px 30px rgba(255, 107, 91, 0.25);
 }
@@ -1507,7 +1511,7 @@
   font-weight: 600;
 }
 .preschoolS6-featured .preschoolS6-suffix {
-  color: #ffe8e5;
+  color: #0c1f4d;
 }
 
 .preschoolS6-rule {
@@ -1542,10 +1546,10 @@
   font-size: 13px;
 }
 .preschoolS6-featured .preschoolS6-list li {
-  color: #fff;
+  color: #0c1f4d;
 }
 .preschoolS6-featured .preschoolS6-list li::before {
-  color: #fff;
+  color: #0c1f4d;
 }
 
 .preschoolS6-btn {
@@ -2046,7 +2050,7 @@
 }
 
 .preschoolS9-caption {
-  color: #6b7280;
+  color: #6a717f;
   font-size: 0.95rem;
 }
 .preschoolS9-handle {
@@ -2225,7 +2229,7 @@
   --s10-bg: #ff6f61;
   --s10-ring1: #ffe2dd;
   --s10-ring2: #ffd3cd;
-  --s10-text: #ffffff;
+  --s10-text: #0c1f4d;
   --s10-ink: #0a2a66;
   --s10-deco: #ffd6d1;
   position: relative;
@@ -2281,7 +2285,7 @@
 }
 .preschoolS10-eyebrow {
   font-weight: 600;
-  color: #ffe9e7;
+  color: #0c1f4d;
   margin-bottom: 0.6rem;
   letter-spacing: 0.02em;
 }
@@ -2545,7 +2549,7 @@
 }
 
 .newsletter-description {
-  color: #6b7a90;
+  color: #616f83;
   font-size: 0.9rem;
   line-height: 1.4;
   margin-bottom: 16px;

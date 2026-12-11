@@ -1143,7 +1143,7 @@ body {
   font-weight: 600;
 }
 .playlearnS4-years span {
-  color: var(--pl4-coral);
+  color: #b5524d;
   font-weight: 800;
 }
 
@@ -1236,7 +1236,7 @@ body {
 /* ----------------------------------------------start play learn S5 4006-------------------------------------------------------- */
 .playlearnS5-section {
   --playlearnS5-primary: #ff746d;
-  --playlearnS5-muted: #6b7a90;
+  --playlearnS5-muted: #616f83;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
     sans-serif;
   background: #fff;
@@ -1302,7 +1302,7 @@ body {
   height: 66px;
   border-radius: 50%;
   background: #ff746d;
-  color: #fff;
+  color: #0c1f4d;
   font-weight: 800;
   border: 5px solid #fff5f4;
   z-index: 2;
@@ -1356,7 +1356,7 @@ body {
 }
 .playlearnS5-meta .playlearnS5-meta-value {
   font-size: 0.9rem;
-  color: #ff9286;
+  color: #a45e56;
   font-weight: 600;
 }
 .playlearnS5-btn-primary {
@@ -1988,7 +1988,7 @@ body {
   margin: 0;
 }
 .playlearnS8-role {
-  color: var(--s8-accent);
+  color: #b5524d;
   font-weight: 600;
 }
 
@@ -2130,7 +2130,7 @@ body {
 }
 
 .playlearnS9-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
 }
 .playlearnS9-title {
   color: #18243b;
@@ -2378,7 +2378,7 @@ body {
 
 .playlearnS9-teacher-title {
   font-size: 0.9rem;
-  color: #ff8b7f;
+  color: #a85c54;
   margin: 0;
   font-weight: 500;
   font-family: "Inter", sans-serif;
@@ -2475,7 +2475,7 @@ body {
   --ring: rgba(255, 255, 255, 0.35);
   border: 0;
   background: var(--bg);
-  color: #fff;
+  color: #0c1f4d;
   padding: 0.9rem 1.4rem;
   font-weight: 800;
   border-radius: 999px;
@@ -2583,7 +2583,7 @@ body {
 }
 
 .playlearnS11-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
 }
 .playlearnS11-titlem {
   color: #18243b;
@@ -2652,7 +2652,7 @@ body {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #6b7280;   margin-bottom: 8px;
+  color: #6a717f;   margin-bottom: 8px;
 }
 .playlearnS11-meta-icon {
   display: inline-flex;
@@ -2676,7 +2676,7 @@ body {
 
 .playlearnS11-excerpt {
   font-size: 12.5px;
-  color: #7b8597;
+  color: #697180;
   margin: 0 0 14px;
 }
 

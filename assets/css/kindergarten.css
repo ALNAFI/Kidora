@@ -5,6 +5,10 @@
 .text-salmon {
   color: #f47b6a;
 }
+/* the top bar is light here: darker salmon keeps the labels readable (WCAG AA) */
+.topvarbg-navy .text-salmon {
+  color: #a35247 !important;
+}
 .topbar-follow {
   position: relative;
   padding-right: 2.65rem;
@@ -691,7 +695,7 @@
   border: max(1px, 0.06cqw) solid #fbe4e3;
   border-radius: 999px;
   background: #fbeeed;
-  color: #ff7162;
+  color: #b24f45;
   font-size: 0.932cqw; /* 17.9px */
   font-weight: 600;
   line-height: 1;
@@ -868,7 +872,7 @@ html {
 
 .kindergartenS2-section {
   --kindergartenS2-ink: #0e2340;
-  --kindergartenS2-muted: #6b7a90;
+  --kindergartenS2-muted: #616f83;
   --kindergartenS2-primary: #ff746d;
   --kindergartenS2-pill: #fdf0ee;
   --kindergartenS2-surface: #fff5f2;
@@ -1295,7 +1299,7 @@ html {
 }
 
 .kindergartenS3-class-time {
-  color: #6b7280;
+  color: #6a717f;
   font-size: 0.9rem;
   font-weight: 500;
   margin: 0;
@@ -2087,7 +2091,7 @@ html {
 
 .kindergartenS7-section {
   --kindergartenS7-primary: #ff746d;
-  --kindergartenS7-muted: #6b7a90;
+  --kindergartenS7-muted: #616f83;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
     sans-serif;
   background: #fff;
@@ -2154,7 +2158,7 @@ html {
   height: 66px;
   border-radius: 50%;
   background: #ff746d;
-  color: #fff;
+  color: #0c1f4d;
   font-weight: 800;
   border: 5px solid #fff5f4;
   z-index: 2;
@@ -2211,7 +2215,7 @@ html {
 }
 .kindergartenS7-meta .kindergartenS7-meta-value {
   font-size: 0.9rem;
-  color: #ff9286;
+  color: #a45e56;
   font-weight: 600;
 }
 .kindergartenS7-btn-primary {
@@ -2262,7 +2266,7 @@ html {
 :root {
   --tx-bg: #fff7f4;
   --tx-navy: #0c2340;
-  --tx-muted: #6f7a8a;
+  --tx-muted: #6c7787;
   --tx-accent: #ff6b5b;
 }
 
@@ -2302,7 +2306,7 @@ html {
   font-size: 14px;
 }
 .kindergartenS8-kicker span {
-  color: var(--tx-accent);
+  color: #bb4f43;
   margin-right: 8px;
 }
 .kindergartenS8-title {
@@ -2316,7 +2320,7 @@ html {
   margin: 0 0 12px;
   font-size: 14px;
   line-height: 1.9;
-  color: #7b869a;
+  color: #697384;
   max-width: 560px;
 }
 .kindergartenS8-stars {
@@ -2345,12 +2349,12 @@ html {
 }
 .kindergartenS8-name {
   text-transform: capitalize;
-  color: #f07a66;
+  color: #af594a;
   font-weight: 700;
   font-size: 14px;
 }
 .kindergartenS8-role {
-  color: #9aa4b8;
+  color: #6b7280;
   font-size: 12px;
 }
 
@@ -2444,7 +2448,7 @@ html {
   overflow: hidden;
 }
 .kindergartenS9-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
 }
 .kindergartenS9-title {
   color: #18243b;
@@ -2697,7 +2701,7 @@ html {
 
 .kindergartenS9-teacher-title {
   font-size: 0.9rem;
-  color: #ff8b7f;
+  color: #a85c54;
   margin: 0;
   font-weight: 500;
   font-family: "Inter", sans-serif;
@@ -2872,7 +2876,7 @@ html {
 }
 
 .kindergartenS11-eyebrow {
-  color: #ff8b7f;
+  color: #a85c54;
 }
 .kindergartenS11-titlem {
   color: #18243b;
@@ -2942,7 +2946,7 @@ html {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #6b7280;
+  color: #6a717f;
   margin-bottom: 8px;
 }
 .kindergartenS11-meta-icon {
@@ -2968,7 +2972,7 @@ html {
 
 .kindergartenS11-excerpt {
   font-size: 12.5px;
-  color: #7b8597;
+  color: #697180;
   margin: 0 0 14px;
 }
 
