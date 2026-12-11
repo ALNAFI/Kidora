@@ -64,11 +64,12 @@ if (scrollButton) {
 /* ================================ End Scroll to Top ================================ */
 
 /* ================================ Start Lenis ================================ */
+// Lenis 1.1.13 options. duration = seconds per wheel/keyboard scroll animation (lower = snappier).
+// syncTouch: false keeps native scrolling on touch devices (no lag on phones/tablets).
 const lenis = new Lenis({
-  duration: 3,
+  duration: 1.2,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
   smoothWheel: true,
-  smoothTouch: true,
   syncTouch: false,
 });
 window.lenis = lenis;
