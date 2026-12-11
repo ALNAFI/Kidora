@@ -520,6 +520,10 @@
 
   let current = 0;
   let autoAdvanceTimer = null;
+
+  // Track whether the slider is on screen, so auto-advance only runs while it can be seen
+  let inView = true;
+  new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(SECTION);
   const prefersReduced = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
@@ -532,6 +536,7 @@
     stopAutoAdvance();
 
     autoAdvanceTimer = setInterval(() => {
+      if (document.hidden || !inView) return; // paused: tab hidden or slider off-screen
       const nextIndex = (current + 1) % slides.length;
       showSlide(nextIndex);
     }, 5000); // 5 seconds

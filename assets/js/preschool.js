@@ -273,7 +273,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Track whether the slider is on screen, so auto-advance only runs while it can be seen
+  let inView = true;
+  new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(section);
+
   function next() {
+    if (document.hidden || !inView) return; // paused: tab hidden or slider off-screen
     index = (index + 1) % slides.length;
     show(index);
   }
