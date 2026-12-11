@@ -773,6 +773,7 @@ document.addEventListener("DOMContentLoaded", () => Kidora.revealCounter("aboutu
     lockHeight(panel, current);
     panel.offsetHeight;
     item.classList.remove("faqx-open");
+    item.querySelector(".faqx-trigger").setAttribute("aria-expanded", "false");
     lockHeight(panel, 0);
 
     const end = (e) => {
@@ -788,6 +789,7 @@ document.addEventListener("DOMContentLoaded", () => Kidora.revealCounter("aboutu
 
     lockHeight(panel, 0);
     item.classList.add("faqx-open");
+    item.querySelector(".faqx-trigger").setAttribute("aria-expanded", "true");
 
     requestAnimationFrame(() => {
       lockHeight(panel, inner.offsetHeight);
@@ -805,6 +807,8 @@ document.addEventListener("DOMContentLoaded", () => Kidora.revealCounter("aboutu
 
   items.forEach((item) => {
     const trigger = item.querySelector(".faqx-trigger");
+    // keep aria-expanded in step with the open class (screen readers announce it)
+    trigger.setAttribute("aria-expanded", item.classList.contains("faqx-open") ? "true" : "false");
 
     trigger.addEventListener("click", () => {
       const wasOpen = item.classList.contains("faqx-open");
