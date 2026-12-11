@@ -80,16 +80,21 @@ try {
   if (getComputedStyle(body).scrollBehavior !== "auto")
     body.style.scrollBehavior = "auto";
 } catch (_) {}
+// Smooth keyboard scrolling (Arrow/Page/Home/End/Space) through Lenis.
+// Keys pressed on interactive elements are left alone so Space/Enter still activate
+// buttons and links, and arrows still work in selects, tabs and form fields.
+const LENIS_KEY_IGNORE =
+  'a[href], button, input, select, textarea, summary, label, iframe, ' +
+  '[role="button"], [role="tab"], [role="dialog"], [tabindex], [contenteditable]';
 window.addEventListener(
   "keydown",
   (ev) => {
+    // Leave browser shortcuts (e.g. Alt+Home) and keys already handled elsewhere untouched.
+    if (ev.defaultPrevented || ev.ctrlKey || ev.altKey || ev.metaKey) return;
     const targetEl = ev.target;
-    const tag =
-      targetEl && targetEl.tagName ? targetEl.tagName.toLowerCase() : "";
     if (
-      tag === "input" ||
-      tag === "textarea" ||
-      (targetEl && targetEl.isContentEditable)
+      targetEl instanceof Element &&
+      (targetEl.closest(LENIS_KEY_IGNORE) || targetEl.isContentEditable)
     )
       return;
     const docEl = document.documentElement;
