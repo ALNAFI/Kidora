@@ -57,7 +57,9 @@ window.Kidora = window.Kidora || {};
         try {
           window.lenis.scrollTo(0, { immediate: false, lock: false });
           return;
-        } catch (_) {
+        } catch (err) {
+          // Fall through to the native smooth scroll below.
+          console.warn("Kidora: Lenis scrollTo failed, using native scroll.", err);
         }
       }
       window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
@@ -86,14 +88,11 @@ window.Kidora = window.Kidora || {};
     syncTouch: false,
   });
   window.lenis = lenis;
-  try {
-    const root = document.documentElement;
-    const body = document.body;
-    if (getComputedStyle(root).scrollBehavior !== "auto")
-      root.style.scrollBehavior = "auto";
-    if (getComputedStyle(body).scrollBehavior !== "auto")
-      body.style.scrollBehavior = "auto";
-  } catch (_) {}
+  // CSS "scroll-behavior: smooth" fights Lenis' own smoothing, so force it to "auto".
+  // (This script is deferred, so <body> always exists here.)
+  [document.documentElement, document.body].forEach((el) => {
+    if (getComputedStyle(el).scrollBehavior !== "auto") el.style.scrollBehavior = "auto";
+  });
   // Smooth keyboard scrolling (Arrow/Page/Home/End/Space) through Lenis.
   // Keys pressed on interactive elements are left alone so Space/Enter still activate
   // buttons and links, and arrows still work in selects, tabs and form fields.
@@ -151,13 +150,16 @@ window.Kidora = window.Kidora || {};
         ev.preventDefault();
         try {
           lenis.scrollTo(target);
-        } catch (_) {
+        } catch (err) {
+          console.warn("Kidora: Lenis scrollTo failed, using native scroll.", err);
           window.scrollTo({ top: target, left: 0, behavior: "smooth" });
         }
       }
     },
     { passive: false }
   );
+  // Pause Lenis while the native scrollbar is dragged (pointer within 24px of the right edge),
+  // so the drag is not fought by smooth scrolling; resume on release.
   (() => {
     let pausedByScrollbar = false;
     const EDGE_THRESHOLD_PX = 24;
@@ -169,23 +171,16 @@ window.Kidora = window.Kidora || {};
     function pauseLenisForScrollbar() {
       if (!pausedByScrollbar) {
         pausedByScrollbar = true;
-        try {
-          lenis.stop && lenis.stop();
-        } catch (_) {}
+        lenis.stop();
       }
     }
     function resumeLenisAfterScrollbar() {
       if (pausedByScrollbar) {
         pausedByScrollbar = false;
-        try {
-          const y = window.scrollY || document.documentElement.scrollTop || 0;
-          if (typeof lenis.scrollTo === "function") {
-            lenis.scrollTo(y, { immediate: true });
-          }
-        } catch (_) {}
-        try {
-          lenis.start && lenis.start();
-        } catch (_) {}
+        // Sync Lenis to where the native scrollbar drag left the page, then resume smoothing.
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        lenis.scrollTo(y, { immediate: true });
+        lenis.start();
       }
     }
     window.addEventListener(
